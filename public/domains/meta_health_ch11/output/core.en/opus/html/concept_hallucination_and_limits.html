@@ -47,7 +47,28 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="hallucination-and-limits">Hallucination and Limits</h2>
 <p><strong>Quick recap:</strong> A large language model (LLM) writes by predicting which words are likely to come next. That's why it sounds fluent. It also means the model is producing text that sounds right, which is not the same as checking whether the text is true.</p>
 <p><strong>How it goes wrong.</strong> When an LLM confidently makes something up, it's called a <em>hallucination</em>. Health questions bring out three common kinds:</p>
-<p>| Type | Example | |---|---| | False fact | Claiming a resting heart rate of 120 beats per minute is "normal for teens" (the usual adult range is about 60–100 bpm) | | Invented citation | Naming a study, journal, or author that doesn't exist | | Unsafe advice | Suggesting a medicine dose that is too high, or telling you to skip seeing a doctor |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">False fact</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Claiming a resting heart rate of 120 beats per minute is "normal for teens" (the usual adult range is about 60–100 bpm)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Invented citation</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Naming a study, journal, or author that doesn't exist</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Unsafe advice</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Suggesting a medicine dose that is too high, or telling you to skip seeing a doctor</td>
+    </tr>
+  </tbody>
+</table>
 <p>The model doesn't sound any less certain when it's wrong. Its tone tells you nothing about whether it's accurate.</p>
 <p><strong>A deeper limit: missing information.</strong> Even a model that never made a mistake still couldn't see you. A doctor uses four things a chatbot doesn't have:</p>
 <li><strong>Examination:</strong> listening to your lungs, looking at a rash</li>

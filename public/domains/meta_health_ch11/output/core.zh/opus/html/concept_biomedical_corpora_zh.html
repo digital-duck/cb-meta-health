@@ -47,7 +47,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="生物医学语料">生物医学语料</h2>
 <p><strong>先回顾一下</strong>：医学人工智能模型并不是天生就懂医学。它先"读"了海量的医学文字，才学会医生和研究人员说话、推理的方式。这些拿来给模型学习的文字合在一起，就叫<strong>生物医学语料</strong>。</p>
 <p><strong>语料里有哪些东西？</strong> 常见的来源可以分成三类，每一类的长度、深度和用途都不一样：</p>
-<p>| 来源 | 内容 | 特点 | |---|---|---| | PubMed 摘要 | 超过 3500 万条论文记录，许多带摘要 | 每篇很短（一般 200–300 词），覆盖面极广 | | PubMed Central（PMC）全文 | 约 1000 万篇可免费阅读的完整论文 | 有方法、数据和讨论，内容更深入 | | 临床指南与教科书 | 专家整理好的诊断和治疗建议 | 数量少，但更系统、更可靠 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">来源</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">内容</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed 摘要</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">超过 3500 万条论文记录，许多带摘要</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">每篇很短（一般 200–300 词），覆盖面极广</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central（PMC）全文</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">约 1000 万篇可免费阅读的完整论文</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有方法、数据和讨论，内容更深入</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">临床指南与教科书</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">专家整理好的诊断和治疗建议</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">数量少，但更系统、更可靠</td>
+    </tr>
+  </tbody>
+</table>
 <p>可以这样理解：摘要让模型"见得多"，全文让模型"读得深"，指南和教科书让模型"学得准"。</p>
 <p><strong>一个重要的规律</strong>：语料的质量决定了模型的上限。论文里有前沿发现，但也有后来被推翻的结论；指南会定期更新，旧版本里的建议可能已经过时。所以搭建语料的人要做三件事：<strong>挑选</strong>可靠的来源、<strong>清理</strong>重复和错误的文本、<strong>标注</strong>每份文字的年份和类型。还要注意隐私：真实病历包含病人的个人信息，必须先去掉身份信息才能使用，而且通常不能公开。</p>
 <p>模型读过的东西决定了它会说什么。语料里如果某类人群或某种疾病的资料很少，模型在这方面的回答往往也比较弱。</p>

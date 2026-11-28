@@ -47,7 +47,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="open-medical-llms">Open Medical LLMs</h2>
 <p>A general large language model learns from a huge mix of text from the internet. An open medical LLM starts from one of those general models and is then trained further on medical text. Think of a student who finishes general school and then goes on to medical school. "Open-weight" means the model's learned numbers, called weights, are published. Anyone can download the model, run it on their own computer, and study or adjust it.</p>
 <p><strong>How these models are built.</strong> Most open medical LLMs follow the same three steps:</p>
-<p>| Step | What happens | Example | |---|---|---| | 1. Base model | Start from a general open model | Llama 2, Llama 3, Mistral, Gemma | | 2. Domain adaptation | Keep training on biomedical text such as research papers, textbooks and clinical guidelines | PubMed Central articles | | 3. Instruction tuning | Teach the model to answer questions in a helpful format | Medical exam-style Q&A |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What happens</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1. Base model</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Start from a general open model</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 2, Llama 3, Mistral, Gemma</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2. Domain adaptation</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Keep training on biomedical text such as research papers, textbooks and clinical guidelines</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central articles</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3. Instruction tuning</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Teach the model to answer questions in a helpful format</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Medical exam-style Q&A</td>
+    </tr>
+  </tbody>
+</table>
 <p>Here is how some well-known models map onto these steps:</p>
 <li><strong>Meditron</strong> (EPFL): built on Llama 2 and trained further on PubMed papers and clinical practice guidelines.</li>
 <li><strong>BioMistral</strong>: built on Mistral and trained on PubMed Central articles.</li>

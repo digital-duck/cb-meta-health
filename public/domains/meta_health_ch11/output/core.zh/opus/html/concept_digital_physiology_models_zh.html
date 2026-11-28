@@ -47,7 +47,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="数字生理模型">数字生理模型</h2>
 <p><strong>回顾一下</strong>：你可能和聊天机器人这类语言模型打过交道，它们靠学习大量文字来"说话"。数字生理模型完全不同，它不预测下一个词，而是用物理和化学规律，在计算机里"重建"身体的运作过程。</p>
 <p><strong>深入结构</strong>：这类模型叫<strong>机理模型</strong>，意思是每个部分都对应真实的身体机制。常见的有三类：</p>
-<p>| 工具 | 模拟对象 | 例子 | |---|---|---| | OpenSim | 肌肉、骨骼、关节 | 跑步时膝关节受多大的力 | | 生理组学计划（Physiome Project） | 器官，如心脏 | 心肌如何收缩、泵血 | | CellML / SBML | 细胞内的化学反应 | 胰岛素如何调节血糖 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">工具</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">模拟对象</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">OpenSim</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">肌肉、骨骼、关节</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">跑步时膝关节受多大的力</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">生理组学计划（Physiome Project）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">器官，如心脏</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">心肌如何收缩、泵血</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">CellML / SBML</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">细胞内的化学反应</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">胰岛素如何调节血糖</td>
+    </tr>
+  </tbody>
+</table>
 <p>CellML 和 SBML 是两种"标准格式"，相当于模型的通用语言。全世界的科学家用它们写模型，别人可以直接下载、运行、检验。</p>
 <p>这些模型有一个共同的思路：把身体看成许多相互连接的"隔室"，每个隔室里有可以测量的量（比如血糖浓度、血流量），再用方程描述这些量随时间怎样变化。改变一个输入，比如心跳加快，就能看到其他量会跟着怎样变。</p>
 <p><strong>一个简单规律</strong>：许多心血管模型都包含一条基本关系：心输出量（心脏每分钟泵出的血量）等于心率乘以每搏输出量（每跳一次泵出的血量）：</p>

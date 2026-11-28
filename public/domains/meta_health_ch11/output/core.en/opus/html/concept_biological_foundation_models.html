@@ -47,7 +47,36 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="biological-foundation-models">Biological Foundation Models</h2>
 <p>You already know that a language model learns by reading huge amounts of text and guessing the missing or next word. Biological foundation models use the same idea, but their "text" comes from biology. They learn the patterns of life's molecules from millions of examples.</p>
 <p><strong>What counts as a "sentence"?</strong> The trick is to write biological data as a sequence of tokens:</p>
-<p>| Model | Training data | One "token" | What it predicts | |---|---|---|---| | AlphaFold | Protein sequences and known 3D structures | One amino acid | How the protein folds in 3D | | Geneformer | About 30 million single cells | One gene, ranked by how active it is | Which genes matter in a cell's state | | scGPT | About 33 million single cells | A gene and its activity level | Cell types and responses to changes |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Model</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Training data</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">One "token"</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What it predicts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">AlphaFold</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Protein sequences and known 3D structures</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">One amino acid</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">How the protein folds in 3D</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Geneformer</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">About 30 million single cells</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">One gene, ranked by how active it is</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Which genes matter in a cell's state</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">scGPT</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">About 33 million single cells</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">A gene and its activity level</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Cell types and responses to changes</td>
+    </tr>
+  </tbody>
+</table>
 <p>A protein is a chain built from 20 kinds of amino acids, so you can write it as a string of letters such as $\texttt{MKTAYIAK}\ldots$. A cell's gene activity can be written as a list of numbers, one for each of roughly 20,000 genes.</p>
 <p><strong>How they learn.</strong> During pretraining, the model hides some tokens and tries to predict them from the tokens around them. If it guesses a hidden amino acid or gene correctly, it has learned something real about how biology fits together. Researchers can then fine-tune it for a specific task, such as spotting a disease-related cell type. AlphaFold's protein structure predictions were good enough that its creators shared the 2024 Nobel Prize in Chemistry.</p>
 <p><strong>Why the search space is huge.</strong> For a protein that is $n$ amino acids long, each position has 20 choices, so the number of possible sequences is</p>

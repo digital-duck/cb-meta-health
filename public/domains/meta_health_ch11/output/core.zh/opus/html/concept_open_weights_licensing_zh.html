@@ -49,7 +49,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>你已经知道，大语言模型是靠训练得到的一大堆数字来工作的，这些数字叫做“权重”。所谓“开放权重”的模型，就是开发者把这些训练好的权重公开发布出来。你可以把它下载到自己的电脑上，在本地运行，不用联网，也不用付费调用别人的服务器。</p>
 <p><strong>深入结构</strong></p>
 <p>“能下载”并不等于“想怎么用都行”。每个开放权重模型都附带一份<strong>许可协议</strong>，规定了你可以做什么、不可以做什么。常见的有三类：</p>
-<p>| 许可类型 | 能否本地运行 | 能否商用 | 典型例子 | |---|---|---|---| | 宽松开源许可（如 Apache 2.0、MIT） | 可以 | 可以 | 许多 Qwen、Mistral 模型 | | 带限制的社区许可 | 可以 | 有条件（如用户数上限、禁止某些用途） | Llama 系列 | | 仅限研究许可 | 可以 | 不可以 | 部分学术发布的模型 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">许可类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">能否本地运行</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">能否商用</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">典型例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">宽松开源许可（如 Apache 2.0、MIT）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">许多 Qwen、Mistral 模型</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">带限制的社区许可</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有条件（如用户数上限、禁止某些用途）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 系列</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">仅限研究许可</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">部分学术发布的模型</td>
+    </tr>
+  </tbody>
+</table>
 <p>还要注意：“开放权重”不同于“完全开源”。很多模型只公开权重，训练数据和训练代码并不公开。</p>
 <p><strong>一个实用规律</strong></p>
 <p>想在本地运行模型，先估算它要占多少内存。模型文件大小大约等于参数数量乘以每个参数占用的字节数：</p>

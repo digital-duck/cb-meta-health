@@ -47,7 +47,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="digital-physiology-models">Digital Physiology Models</h2>
 <p>You already know that AI chatbots learn patterns from huge amounts of text. A digital physiology model works differently. Instead of guessing from examples, it builds a simplified copy of the body out of physics and chemistry rules, then calculates what happens. Researchers call these <em>mechanistic</em> models, because they spell out how each part actually works.</p>
 <p><strong>How they are built.</strong> Each model has three layers:</p>
-<p>| Layer | What it holds | Example tool | |---|---|---| | Structure | Bones, joints, muscles, organs, cells | OpenSim (muscles and joints) | | Rules | Equations for force, flow, and chemical reactions | CellML and SBML (cell and organ models) | | Inputs | Measured values like heart rate or muscle activation | Data from sensors or experiments |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Layer</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What it holds</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Example tool</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Structure</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Bones, joints, muscles, organs, cells</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">OpenSim (muscles and joints)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Rules</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Equations for force, flow, and chemical reactions</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">CellML and SBML (cell and organ models)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Inputs</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Measured values like heart rate or muscle activation</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Data from sensors or experiments</td>
+    </tr>
+  </tbody>
+</table>
 <p>OpenSim is free, open-source software. With it you can simulate a person walking and estimate how hard each leg muscle pulls. The Physiome Project is an international effort to link models of cells, tissues, and organs into one connected picture of the body. CellML and SBML are shared file formats, so a heart-cell model built in one lab can run in another lab's software.</p>
 <p><strong>The core pattern.</strong> You give the model inputs, it applies known rules, and it predicts outputs. Then you check those predictions against real measurements. A model is only trusted after it passes that check. Many heart models are built on one standard relationship:</p>
 $$

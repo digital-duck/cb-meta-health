@@ -50,7 +50,47 @@ $$\mathrm{RMSSD}=\sqrt{\frac{1}{N-1}\sum_{i=1}^{N-1}\left(RR_{i+1}-RR_i\right)^2
 <p>其中 $RR_i$ 是第 $i$ 个间期(单位 ms),$N$ 是间期个数。</p>
 <p><strong>关键原则:看趋势,不看单次数值。</strong> HRV 个体差异很大,年龄、性别、基因都有影响,所以别人的数字没有参考价值。更有用的做法是先用 2～4 周建立自己的基线,再看每天的读数偏离基线多少。不同品牌的算法不同,不要混用多台设备的数据。</p>
 <p><strong>工作示例。</strong> 小林连续记录了晨起时的数据,基线(前三周平均)为:静息心率 58 次/分,RMSSD 52 ms。</p>
-<p>| 日期 | 静息心率(次/分) | RMSSD(ms) | 睡眠(小时) | 心情(1–5) | |---|---|---|---|---| | 周一 | 58 | 51 | 7.5 | 4 | | 周二 | 59 | 49 | 7.0 | 4 | | 周三 | 62 | 42 | 5.5 | 3 | | 周四 | 64 | 38 | 5.0 | 2 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">日期</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">静息心率(次/分)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">RMSSD(ms)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">睡眠(小时)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">心情(1–5)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">周一</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">58</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">51</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7.5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">周二</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">59</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">49</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7.0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">周三</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">62</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">42</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5.5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">周四</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">64</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">38</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5.0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+  </tbody>
+</table>
 <p>计算周四相对基线的变化:</p>
 $$\frac{38-52}{52}\approx -27\%$$
 <p>静息心率比基线高 6 次/分。这几项指标同时朝"负荷高、恢复差"的方向变化,而且与睡眠缩短、心情下降相互印证。</p>

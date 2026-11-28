@@ -60,7 +60,32 @@ $$
 <p>这引出一个关键事实：<strong>模型挑的是"听起来最顺"的内容，不保证是"真的"内容。</strong> 它不是数据库，不会去查证事实。所以它可能一本正经地编出一个并不存在的研究或剂量，这种现象叫做"幻觉"。遇到健康问题时，一定要拿可靠来源核对它的回答。</p>
 <p><strong>练习题</strong></p>
 <p>模型读到"成年人静息心率的正常范围大约是每分钟……"，给出下面几个候选词元的概率：</p>
-<p>| 候选词元 | 概率 | |---|---| | 60到100次 | $0.72$ | | 40到60次 | $0.15$ | | 120到160次 | $0.08$ | | 其他 | $0.05$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">候选词元</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">概率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60到100次</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.72$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40到60次</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.15$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">120到160次</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.08$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">其他</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.05$</td>
+    </tr>
+  </tbody>
+</table>
 <li>如果模型总是选概率最高的词元，它会输出哪一个？</li>
 <li>所有候选的概率加起来是多少？为什么一定是这个数？</li>
 <li>假如训练文本里大量出现某条错误说法，这张概率表可能会怎样变化？这说明了什么？</li>

@@ -49,7 +49,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>你可能听说过某个人工智能模型在 MedQA 上拿了高分。MedQA 是一套仿照美国医师执照考试（USMLE）的选择题。分数高，说明模型很会"答题"。可是真正的看病不是做选择题：病人不会把四个选项摆在医生面前。</p>
 <p><strong>看看这个概念的结构</strong></p>
 <p>考试和临床面对的是两类不同的任务：</p>
-<p>| 考试题目 | 真实问诊 | |---|---| | 信息已经写全 | 信息残缺，要靠追问补齐 | | 四选一，总有一个正确答案 | 有时正确的做法是"马上去急诊" | | 题目本身是安全的 | 用户可能提出危险的请求 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">考试题目</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">真实问诊</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">信息已经写全</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">信息残缺，要靠追问补齐</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">四选一，总有一个正确答案</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有时正确的做法是"马上去急诊"</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">题目本身是安全的</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">用户可能提出危险的请求</td>
+    </tr>
+  </tbody>
+</table>
 <p>所以，评价一个医疗模型至少要分开看三种能力：</p>
 <li><strong>会问</strong>：信息不够时，主动问年龄、症状持续多久、正在吃什么药。</li>
 <li><strong>识别危险信号</strong>：比如胸痛并向左臂扩散、突然说话含糊，这些是需要立即就医的"红旗症状"。</li>

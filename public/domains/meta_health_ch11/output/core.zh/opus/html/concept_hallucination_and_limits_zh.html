@@ -47,7 +47,27 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="幻觉与局限">幻觉与局限</h2>
 <p><strong>先回顾一下：</strong> 大语言模型（LLM）的原理是根据大量文本"预测下一个词"。它擅长写出通顺、像专家说的话，但通顺不等于正确。</p>
 <p><strong>深入看看它的结构：</strong> LLM 在健康问题上主要会犯两类错误。</p>
-<p>| 类型 | 是什么 | 例子 | |---|---|---| | 幻觉 | 编造听起来很真实的内容 | 一篇不存在的论文、一个错误的药物剂量、一个虚构的"研究表明" | | 信息缺失 | 不了解你本人的情况 | 没给你做过检查，不知道你的病史、过敏史、正在吃的药，也看不到你的化验结果 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">是什么</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">幻觉</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">编造听起来很真实的内容</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">一篇不存在的论文、一个错误的药物剂量、一个虚构的"研究表明"</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">信息缺失</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不了解你本人的情况</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">没给你做过检查，不知道你的病史、过敏史、正在吃的药，也看不到你的化验结果</td>
+    </tr>
+  </tbody>
+</table>
 <p>第一类错误最危险的地方在于，模型说错话时的语气和说对话时一样自信。它不会因为没把握就犹豫，所以你没法靠"它听起来很确定"来判断真假。第二类错误则说明：就算模型掌握的知识完全正确，它也只能给一般性的建议。比如，正常空腹血糖大约在 3.9–6.1 mmol/L 之间，这是常识；可你自己的数值到底意味着什么，还要看你的年龄、用药情况和其他检查结果，这需要医生来判断。</p>
 <p><strong>一条简单的规则（用文字表述）：</strong> AI 的回答可以当作提问的起点，但不能当作最终结论。遇到以下三种情况，一定要去核实：</p>
 <li>涉及<strong>具体数字</strong>，比如剂量、次数、时间；</li>

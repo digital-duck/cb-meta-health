@@ -49,7 +49,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>你可能已经知道，语言模型是靠阅读大量文字来学习的。如果一个模型能谈论"气"、"经络"和"证"，那是因为它读过很多包含这些词的中文文本。这些文本合在一起，就叫作<strong>语料</strong>。</p>
 <h3 id="深入一步-语料的三个层次">深入一步：语料的三个层次</h3>
 <p>中医相关的中文语料大致可以分成三类，每一类的写法和用途都不同：</p>
-<p>| 语料类型 | 例子 | 特点 | |---|---|---| | 古典著作 | 《黄帝内经》《伤寒论》 | 文言文，用词简练，一个字常有多种含义 | | 临床记录 | 医案、病历 | 记录症状、"辨证"结论和处方，格式较固定 | | 现代问答 | 健康网站、在线问诊 | 白话文，夹杂现代医学术语，质量参差不齐 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">语料类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">例子</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">古典著作</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">《黄帝内经》《伤寒论》</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">文言文，用词简练，一个字常有多种含义</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">临床记录</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">医案、病历</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">记录症状、"辨证"结论和处方，格式较固定</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">现代问答</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">健康网站、在线问诊</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">白话文，夹杂现代医学术语，质量参差不齐</td>
+    </tr>
+  </tbody>
+</table>
 <p>同一个词在不同语料里意思可能不一样。比如"气"在古籍里是一个很宽泛的概念，在现代问答里却常被当成"精力"或"消化不适"的说法。中医认为"证"是对一组症状的归纳，比如"脾虚证"；它和西医的"病"不是同一个概念。</p>
 <p>需要说清楚的是：模型读了很多关于经络的文字，只说明它学会了<strong>人们怎样谈论</strong>经络，并不能证明经络作为解剖结构存在。到目前为止，解剖学还没有找到与经络对应的独立结构。</p>
 <h3 id="规律-看来源-再看意思">规律：看来源，再看意思</h3>

@@ -47,7 +47,27 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="tcm-language-models">TCM Language Models</h2>
 <p>You already know that a large language model learns patterns from huge amounts of text and then predicts likely next words. A TCM language model is the same kind of system, but its training text includes Chinese medical writing. That is why it can handle the specialized vocabulary of TCM.</p>
 <p><strong>How these models differ.</strong> They fall into two broad groups:</p>
-<p>| Type | Examples | Where its TCM knowledge comes from | |---|---|---| | Specialized medical models | HuatuoGPT, ShenNong-TCM | Extra training (fine-tuning) on medical questions and answers, and on TCM material | | General Chinese models | Qwen, DeepSeek | Huge amounts of Chinese text in general, which happens to include many TCM terms and classic texts |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Examples</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Where its TCM knowledge comes from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Specialized medical models</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">HuatuoGPT, ShenNong-TCM</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Extra training (fine-tuning) on medical questions and answers, and on TCM material</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">General Chinese models</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Qwen, DeepSeek</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Huge amounts of Chinese text in general, which happens to include many TCM terms and classic texts</td>
+    </tr>
+  </tbody>
+</table>
 <p>Fine-tuning starts with a general model and trains it further on a narrower set of examples. That is how a specialized model gets used to answering in the style of a clinic or a textbook. General models often do just as well with terminology because they have read so much Chinese text. A term like 气虚 (qi deficiency) or the name of an herbal formula is familiar to them.</p>
 <p><strong>What they are good at.</strong> You can use them to explain a term, translate between Chinese and English, summarize a classical passage, or quiz yourself. <strong>What they are not good at:</strong> deciding what someone should take. These models produce fluent text, not verified facts. They can invent herb doses, miss drug interactions, or confidently repeat claims that clinical research hasn't supported. Some herbs are toxic or interact with medicines, so a wrong suggestion can cause real harm.</p>
 <p><strong>A simple rule.</strong> Use a TCM language model as a study partner and drafting tool. Check its claims against a reliable textbook or source. Never treat its output as a prescription. Questions about treatment belong with a licensed clinician.</p>

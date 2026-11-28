@@ -48,7 +48,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>You already know that some AI models are "open": their creators publish the trained <strong>weights</strong>, the billions of numbers the model learned during training. If you download those weights, you can run the model on your own computer without sending your data to a company's server. That is the starting idea. The next step is understanding that "open" comes in several forms.</p>
 <p><strong>What actually gets released?</strong> A model has three main parts. The <strong>weights</strong> are the learned numbers. The <strong>code</strong> is the software that loads and runs them. The <strong>training data</strong> is the text the model learned from. Many "open" models release the weights and code but keep the training data private. That is why people say <strong>open weights</strong> instead of <strong>open source</strong>: you can use the model, but you can't fully rebuild it from scratch.</p>
 <p><strong>What are you allowed to do?</strong> Every release comes with a <strong>license</strong>, a legal document that sets the rules. Most licenses fall into one of three groups:</p>
-<p>| License type | Typical example | Commercial use? | |---|---|---| | Permissive | Apache 2.0, MIT | Yes, with few conditions (keep the notice) | | Custom "community" license | Several big-company model licenses | Usually yes, but with conditions, such as an acceptable-use policy or limits for very large companies | | Non-commercial / research-only | Creative Commons NC, research licenses | No, only study and experiments |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">License type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Typical example</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Commercial use?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Permissive</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Apache 2.0, MIT</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes, with few conditions (keep the notice)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Custom "community" license</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Several big-company model licenses</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Usually yes, but with conditions, such as an acceptable-use policy or limits for very large companies</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Non-commercial / research-only</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Creative Commons NC, research licenses</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No, only study and experiments</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>The rule in words:</strong> being able to download a model doesn't mean you have permission to use it any way you like. Before building something, check three things: (1) can you use it commercially, (2) what uses does it forbid, and (3) what do you have to do in return, such as giving credit or passing the same license along?</p>
 <p><strong>Practice problem:</strong> You want to build a free homework-helper app now and maybe sell a premium version later. Model A uses Apache 2.0. Model B is labeled "research use only." Model C has a community license that bans certain harmful uses. Which models could you use for the paid version, and what should you read before choosing Model C?</p>
   </main>

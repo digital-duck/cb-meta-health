@@ -47,7 +47,37 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="biomedical-text-corpora">Biomedical Text Corpora</h2>
 <p>You already know that a medical AI model learns by reading huge amounts of text, much as a student learns from a library. That collection of text is called a <strong>corpus</strong> (plural: <em>corpora</em>). What a model reads shapes what it knows and how it writes.</p>
 <p><strong>The main biomedical corpora</strong></p>
-<p>| Corpus | What it contains | Typical size | |---|---|---| | PubMed abstracts | Short summaries of research papers, often 200–300 words each | More than 35 million citations | | PubMed Central (PMC) | Complete, free-to-read research papers | Millions of full-text articles | | Clinical guidelines | Official advice on diagnosing and treating conditions, from groups such as the WHO | Thousands of documents | | Textbooks | Organized explanations of anatomy, physiology, pharmacology | Hundreds of books |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Corpus</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What it contains</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Typical size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed abstracts</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Short summaries of research papers, often 200–300 words each</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">More than 35 million citations</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central (PMC)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Complete, free-to-read research papers</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Millions of full-text articles</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Clinical guidelines</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Official advice on diagnosing and treating conditions, from groups such as the WHO</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Thousands of documents</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Textbooks</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Organized explanations of anatomy, physiology, pharmacology</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Hundreds of books</td>
+    </tr>
+  </tbody>
+</table>
 <p>Each source teaches something different. Abstracts give a model <strong>breadth</strong>: it sees almost every disease, drug, and gene name in use. Full-text papers give it <strong>depth</strong>: methods, results tables, and careful reasoning. Guidelines show it <strong>how doctors actually decide</strong> what to do. Textbooks supply <strong>foundations</strong>, the settled background knowledge that research papers take for granted.</p>
 <p><strong>Quality matters as much as quantity</strong></p>
 <p>More text isn't automatically better. Some older papers report findings that were later overturned, and guidelines get updated as evidence changes. A model trained only on outdated text can confidently repeat outdated advice. That's why builders often give extra weight to high-quality sources and keep track of publication dates.</p>

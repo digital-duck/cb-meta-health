@@ -49,7 +49,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Why the general model can keep up</strong></p>
 <p>Strong open general models such as Llama, Qwen and Gemma already read a lot of medical material during training. New versions come out often, and each one usually improves on reasoning. A medical fine-tune is often built on an <em>older</em> base model. By the time it is released, a newer general model may score just as well on medical question-answering tests, or better. The word "medical" in a model's name is a label, not proof.</p>
 <p><strong>How to choose</strong></p>
-<p>| Factor | Question to ask | |---|---| | Recent benchmarks | How does it score on current medical question tests? | | Language support | Does it handle the language your users speak? | | Size | Will it fit on the computer you have? | | License | Are you allowed to use it for your purpose? |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Factor</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Question to ask</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Recent benchmarks</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">How does it score on current medical question tests?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Language support</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Does it handle the language your users speak?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Size</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Will it fit on the computer you have?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">License</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Are you allowed to use it for your purpose?</td>
+    </tr>
+  </tbody>
+</table>
 <p>Size has a real rule. The memory a model needs is roughly its number of parameters times the bytes stored for each one:</p>
 $$
 \text{memory} \approx \text{parameters} \times \text{bytes per parameter}

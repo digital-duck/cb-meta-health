@@ -48,7 +48,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>回顾一下</strong>：语言模型的工作方式是根据读过的大量文字，预测"下一个词最可能是什么"。所以，它读过什么，就决定了它擅长什么。</p>
 <p><strong>模型的结构：两类"读者"</strong></p>
 <p>能处理中医内容的模型大致分两类：</p>
-<p>| 类型 | 例子 | 怎么来的 | |---|---|---| | 中文医学专用模型 | HuatuoGPT（华佗GPT）、ShenNong-TCM（神农中医） | 在通用模型上，再用医学问答、中医典籍等资料做"微调"（额外训练） | | 通用中文模型 | Qwen（通义千问）、DeepSeek | 训练数据里中文很多，自然见过大量中医术语，比如"脾虚""气滞""四气五味" |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">例子</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">怎么来的</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">中文医学专用模型</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">HuatuoGPT（华佗GPT）、ShenNong-TCM（神农中医）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">在通用模型上，再用医学问答、中医典籍等资料做"微调"（额外训练）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">通用中文模型</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Qwen（通义千问）、DeepSeek</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">训练数据里中文很多，自然见过大量中医术语，比如"脾虚""气滞""四气五味"</td>
+    </tr>
+  </tbody>
+</table>
 <p>微调就像让一个已经会读书的学生，再专门读一学期医书：他对术语更熟，但不等于他有了行医经验。</p>
 <p><strong>一条使用规则</strong></p>
 <p>用这些模型时，可以这样分工：</p>

@@ -47,7 +47,27 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="medical-benchmarks">Medical Benchmarks</h2>
 <p>You already know that an AI model can answer medical questions. How do we decide whether one model does it better than another? Researchers use <strong>medical benchmarks</strong>: fixed sets of exam-style questions that every model answers under the same conditions, so the scores can be compared fairly.</p>
 <p><strong>How a benchmark is built.</strong> Each benchmark is a collection of questions with known correct answers. Two common examples:</p>
-<p>| Benchmark | Question style | Answer format | |---|---|---| | MedQA | Questions modeled on medical licensing exams (such as the US exam doctors take) | Multiple choice (4–5 options) | | PubMedQA | A short summary of a research paper plus a question about it | Yes / No / Maybe |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Benchmark</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Question style</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Answer format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">MedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Questions modeled on medical licensing exams (such as the US exam doctors take)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Multiple choice (4–5 options)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">A short summary of a research paper plus a question about it</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes / No / Maybe</td>
+    </tr>
+  </tbody>
+</table>
 <p>MedQA mostly tests whether a model can <strong>recall</strong> medical facts and <strong>reason</strong> through a patient case written as text. PubMedQA tests whether it can read research findings and draw the right conclusion.</p>
 <p><strong>The scoring rule.</strong> Most of these benchmarks report <strong>accuracy</strong>:</p>
 $$

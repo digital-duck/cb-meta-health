@@ -53,7 +53,28 @@ $$
 <p>Here $HR$ is heart rate in beats per minute and $SV$ is stroke volume, the millilitres of blood pushed out with each beat. Give a simulator new inputs, such as a faster heart rate during exercise, and it computes a new answer. The key feature is that its predictions can be <strong>tested</strong>. You can measure a real person's heart rate and blood flow and check whether the model got it right.</p>
 <p>A <strong>language model</strong> works differently. It learns patterns from huge amounts of text and produces a likely-sounding summary of what has been written. It can explain a concept, compare research findings, or put jargon into plain words. But it doesn't run the body's equations, so its answer reflects what people wrote, which may be outdated or wrong.</p>
 <p><strong>The pattern to remember:</strong></p>
-<p>| Question type | Better tool | |---|---| | "What number happens if…?" | Simulator | | "What is known or claimed about…?" | Language model | | "Is this explanation correct?" | Check it against a simulator or a real measurement |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Question type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Better tool</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">"What number happens if…?"</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Simulator</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">"What is known or claimed about…?"</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Language model</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">"Is this explanation correct?"</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Check it against a simulator or a real measurement</td>
+    </tr>
+  </tbody>
+</table>
 <p>The two work best as a team. The language model helps you frame the question and explain the result. The simulator produces numbers you can check.</p>
 <p><strong>Practice problem:</strong> A student's resting heart rate is $70$ beats per minute and their stroke volume is $70$ mL. During a jog, their heart rate rises to $140$ beats per minute and their stroke volume rises to $90$ mL.</p>
 <li>Calculate the cardiac output in mL/min at rest and during the jog.</li>

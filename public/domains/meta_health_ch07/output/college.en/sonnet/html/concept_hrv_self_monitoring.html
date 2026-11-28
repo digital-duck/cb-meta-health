@@ -50,7 +50,47 @@ $$\text{RMSSD} = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N-1}\left(RR_{i+1}-RR_i\right)^2
 <p>Here $RR_i$ is the interval between beats $i$ and $i+1$. Higher RMSSD generally reflects stronger parasympathetic ("rest and recover") activity. Resting heart rate (RHR) usually moves the opposite way: when you are under strain, RHR tends to rise and HRV tends to fall.</p>
 <p>The key idea is that HRV is a personal trend signal, not a score to compare with other people. Baselines vary widely with age, genetics, and fitness, and a single night's reading is noisy. Wearables also estimate HRV from optical sensors, so absolute values differ between devices. Use one device consistently, measure under the same conditions (for example, overnight or on waking), and compare against your own rolling average.</p>
 <p><strong>Worked example.</strong> Suppose your 14-day average overnight RMSSD is 62 ms and your average RHR is 56 bpm. This week:</p>
-<p>| Day | RMSSD (ms) | RHR (bpm) | Sleep (h) | Mood (1–5) | |---|---|---|---|---| | Mon | 60 | 56 | 7.5 | 4 | | Tue | 55 | 58 | 6.5 | 3 | | Wed | 48 | 61 | 5.5 | 3 | | Thu | 45 | 62 | 6.0 | 2 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Day</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">RMSSD (ms)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">RHR (bpm)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Sleep (h)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Mood (1–5)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Mon</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">56</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7.5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Tue</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">58</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6.5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Wed</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">48</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">61</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5.5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Thu</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">45</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">62</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6.0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+  </tbody>
+</table>
 <p>By Thursday, HRV is about $\frac{62-45}{62}\approx 27\%$ below baseline, and RHR is 6 bpm above it. Sleep has been short and mood has dropped. Each signal alone could be noise, but all four moving together over several days suggest accumulated load, such as exams, heavy training, or illness onset.</p>
 <p><strong>Problem-solving application.</strong> Use a simple decision routine:</p>
 <li><strong>Establish a baseline.</strong> Collect 2–4 weeks of data and note your typical range.</li>

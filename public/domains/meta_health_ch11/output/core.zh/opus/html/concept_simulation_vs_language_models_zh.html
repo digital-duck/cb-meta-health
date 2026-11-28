@@ -53,7 +53,32 @@ $$
 $$
 <p>其中 $\text{HR}$ 是心率（次/分钟），$\text{SV}$ 是每搏输出量（毫升/次）。仿真模型把这样的方程连成一张网，输入数值，就能算出结果。更重要的是，结果<strong>可以拿去和测量值对比</strong>：用心率带和超声检查测一测，就知道模型对不对。</p>
 <p>语言模型的结构完全不同。它没有方程，而是根据读过的文字，预测"接下来最可能写什么"。所以它很会解释概念、整理资料、回答"运动后为什么会心跳加快"这类问题。但它算出来的数字可能是"听起来对"，而不是"真的对"，必须核实。</p>
-<p>| | 仿真模型 | 语言模型 | |---|---|---| | 依据 | 物理或生物方程 | 已写下的文字 | | 擅长 | 计算具体数值 | 解释、总结、提问 | | 怎样检验 | 与测量值对比 | 查证原始资料 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">仿真模型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">语言模型</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">依据</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">物理或生物方程</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">已写下的文字</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">擅长</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">计算具体数值</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">解释、总结、提问</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">怎样检验</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">与测量值对比</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">查证原始资料</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>简单规律：</strong>问"<strong>是多少</strong>"，交给仿真模型来算，再用测量验证；问"<strong>为什么、是什么意思</strong>"，可以先问语言模型，再查可靠来源。两者配合使用效果最好：语言模型帮你理解问题，仿真模型帮你算准答案。</p>
 <p><strong>练习题：</strong> 小明跑步时心率是 $150$ 次/分钟，每搏输出量是 $90$ 毫升/次。</p>
 <li>他的心输出量是多少升/分钟？</li>

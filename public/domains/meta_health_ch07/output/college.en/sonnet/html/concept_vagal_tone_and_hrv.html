@@ -48,7 +48,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Definition.</strong> The vagus nerve (cranial nerve X) carries parasympathetic signals to the heart's pacemaker, the sinoatrial (SA) node. Left alone, the SA node fires at an intrinsic rate of roughly 100 beats per minute (bpm). The vagus acts like a brake, which is why a typical resting heart rate is closer to 60–75 bpm. <strong>Vagal tone</strong> is the strength of this braking influence at rest. <strong>Heart-rate variability (HRV)</strong> is the beat-to-beat variation in the time between heartbeats, called R–R intervals, because they are measured between successive R peaks on an ECG. Vagal tone cannot be measured directly in everyday settings, so HRV serves as its practical, noninvasive index.</p>
 <p>Heart rate rises slightly as you inhale, when vagal braking eases, and falls as you exhale, when it returns. This pattern is called respiratory sinus arrhythmia. A healthy, flexible nervous system shows more of this variation, not less. Higher resting HRV generally reflects stronger vagal influence and is associated with better cardiovascular fitness and stress recovery. Very low HRV is linked to higher cardiovascular risk, though HRV alone does not diagnose a condition.</p>
 <p><strong>Common time-domain measures.</strong></p>
-<p>| Measure | Meaning | |---|---| | SDNN | Standard deviation of all R–R intervals (overall variability) | | RMSSD | Root mean square of successive differences (best reflects vagal activity) |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Measure</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">SDNN</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Standard deviation of all R–R intervals (overall variability)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">RMSSD</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Root mean square of successive differences (best reflects vagal activity)</td>
+    </tr>
+  </tbody>
+</table>
 <p>RMSSD is defined as:</p>
 $$\text{RMSSD} = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N-1}\left(RR_{i+1}-RR_i\right)^2}$$
 <p>where $RR_i$ is the $i$-th interval in milliseconds and $N$ is the number of intervals.</p>

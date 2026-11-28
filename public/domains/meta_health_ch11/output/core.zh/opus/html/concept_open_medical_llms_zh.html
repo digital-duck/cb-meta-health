@@ -47,7 +47,48 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="开源医学大模型">开源医学大模型</h2>
 <p><strong>先回顾一下：</strong> 你已经知道，大语言模型是读过海量文字、能"接着往下写"的程序。"开源"（更准确地说是"开放权重"）指的是模型的参数文件可以公开下载，医院、学校或研究者能在自己的电脑上运行它，病人数据不必上传到别人的服务器。</p>
 <p><strong>再往深处看：</strong> 大多数开源医学模型并不是从零训练的。它们的常见做法是：先拿一个通用的"底座模型"，再用生物医学文本做<strong>继续训练</strong>或<strong>微调</strong>。</p>
-<p>| 模型 | 开发者 | 底座 | 特点 | |---|---|---|---| | Meditron | 瑞士洛桑联邦理工学院（EPFL） | Llama 2 | 用医学指南和论文继续训练 | | BioMistral | 法国学术团队 | Mistral | 用 PubMed Central 论文继续训练 | | OpenBioLLM | Saama 公司 | Llama 3 | 针对生物医学问答微调 | | PMC-LLaMA | 上海交通大学等 | LLaMA | 读过数百万篇医学论文 | | MedGemma | 谷歌 | Gemma | 有能看医学图像的多模态版本 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">模型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">开发者</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">底座</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Meditron</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">瑞士洛桑联邦理工学院（EPFL）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">用医学指南和论文继续训练</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">BioMistral</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">法国学术团队</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Mistral</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">用 PubMed Central 论文继续训练</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">OpenBioLLM</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Saama 公司</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">针对生物医学问答微调</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PMC-LLaMA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">上海交通大学等</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">LLaMA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">读过数百万篇医学论文</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">MedGemma</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">谷歌</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Gemma</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有能看医学图像的多模态版本</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>一个简单的规律：</strong> 模型的大小通常用参数数量表示，例如"7B"就是约 70 亿个参数。运行模型所需的内存可以粗略估算：</p>
 $$
 \text{内存（字节）} \approx \text{参数数量} \times \text{每个参数占用的字节数}

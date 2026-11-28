@@ -49,7 +49,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>我们已经知道，人工智能模型可以回答医学问题。可是，怎么判断一个模型比另一个"更懂医学"呢？研究者的办法和学校考试很像：准备一套固定的题目，让所有模型都来答，然后比较得分。这样一套标准化的题目，就叫做<strong>医学评测基准</strong>。</p>
 <p><strong>深入看看它的结构</strong></p>
 <p>常见的医学评测基准有两个例子：</p>
-<p>| 基准名称 | 题目来源 | 题型 | 主要考查 | |---|---|---|---| | MedQA | 仿照美国执业医师资格考试等医学考试的题目 | 多项选择（每题4到5个选项） | 医学知识记忆与临床推理 | | PubMedQA | 根据 PubMed 医学论文摘要提出的问题 | 回答"是 / 否 / 也许" | 读懂研究证据并作出判断 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">基准名称</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">题目来源</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">题型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">主要考查</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">MedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">仿照美国执业医师资格考试等医学考试的题目</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">多项选择（每题4到5个选项）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">医学知识记忆与临床推理</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">根据 PubMed 医学论文摘要提出的问题</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">回答"是 / 否 / 也许"</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">读懂研究证据并作出判断</td>
+    </tr>
+  </tbody>
+</table>
 <p>每个基准都有三个要素：<strong>固定的题目集</strong>、<strong>标准答案</strong>和<strong>统一的评分方法</strong>。正因为题目和评分方法都一样，不同模型的成绩才能放在一起比较。</p>
 <p>不过要注意一个关键点：这些基准考的是"答题能力"，并不考查模型在真实医疗中是否安全。真实的病人不会给出四个选项。他们的描述可能含糊、不完整，而一次错误的建议就可能造成伤害。所以，即使模型考了高分，也不能说明它可以直接用来给病人看病。</p>
 <p><strong>简单的规则：准确率</strong></p>

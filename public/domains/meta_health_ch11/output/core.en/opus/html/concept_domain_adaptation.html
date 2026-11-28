@@ -47,7 +47,27 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="domain-adaptation">Domain Adaptation</h2>
 <p><strong>Recap.</strong> A general large language model (LLM) has read a huge mix of text, including news, novels and websites, so it knows a little about everything. Domain adaptation is like sending a well-read generalist to medical school. You keep what it already knows and give it extra, focused training on medical text.</p>
 <p><strong>How it works.</strong> There are two main stages, and each uses a different kind of data:</p>
-<p>| Stage | Training data | What the model gains | |---|---|---| | Continued pretraining | Large amounts of raw medical text: journal articles, textbooks, and clinical notes with patient details removed | Words like "tachycardia" or "HbA1c" and the way clinicians write | | Fine-tuning | Smaller sets of question–answer pairs written or checked by experts | The ability to answer medical questions clearly and helpfully |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Stage</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Training data</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What the model gains</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Continued pretraining</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Large amounts of raw medical text: journal articles, textbooks, and clinical notes with patient details removed</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Words like "tachycardia" or "HbA1c" and the way clinicians write</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Fine-tuning</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Smaller sets of question–answer pairs written or checked by experts</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">The ability to answer medical questions clearly and helpfully</td>
+    </tr>
+  </tbody>
+</table>
 <p>In continued pretraining, the model does the same job it did at the start: it predicts the next word. For a passage of words $x_1, x_2, \dots, x_T$, its training loss is</p>
 $$
 \mathcal{L} = -\sum_{t=1}^{T} \log p(x_t \mid x_1, \dots, x_{t-1})

@@ -88,7 +88,47 @@ nav.toc{position:relative;height:auto}}
       <h2 id="payoff">Payoff</h2>
 <p>You've now seen the separate pieces: general and specialized models, open medical LLMs, retrieval, simulators, TCM language models, and the rules for safe personal use. The Health-AI Learning Workflow joins them into one habit you can repeat. Each piece covers a weakness that another piece has.</p>
 <p>Here is the workflow, step by step:</p>
-<p>| Step | What you do | Concept it comes from | |---|---|---| | 1. Choose | Pick a model with a clear license. That can be an open general model or MedGemma for medical text. For TCM terms, use a Chinese-trained model. | General vs Specialized Models, Open Medical LLMs, TCM Language Models | | 2. Protect | If your question includes personal health details, run the model locally on your own computer. | Safe Personal Use of Health AI | | 3. Ground | Make the answer cite real sources, such as textbooks or guidelines. | Retrieval and Grounding (RAG) | | 4. Check | Compare the answer with a simulator or a textbook wherever one exists. | Simulators vs Language Models | | 5. Record | Write down what you learned, which source backed it up, and what is still uncertain. | All of the above | | 6. Defer | Leave diagnosis and treatment decisions to qualified professionals. | Safe Personal Use of Health AI |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What you do</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Concept it comes from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1. Choose</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Pick a model with a clear license. That can be an open general model or MedGemma for medical text. For TCM terms, use a Chinese-trained model.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">General vs Specialized Models, Open Medical LLMs, TCM Language Models</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2. Protect</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">If your question includes personal health details, run the model locally on your own computer.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Safe Personal Use of Health AI</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3. Ground</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Make the answer cite real sources, such as textbooks or guidelines.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Retrieval and Grounding (RAG)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4. Check</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Compare the answer with a simulator or a textbook wherever one exists.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Simulators vs Language Models</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5. Record</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Write down what you learned, which source backed it up, and what is still uncertain.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">All of the above</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6. Defer</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Leave diagnosis and treatment decisions to qualified professionals.</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Safe Personal Use of Health AI</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>The pattern in words:</strong> a language model's answer is a <em>draft</em>. It counts as <em>knowledge</em> only after you have grounded it in a source and checked it against something that doesn't come from a language model. And it doesn't become a <em>decision</em> about your health unless a qualified professional makes it.</p>
 <p>This workflow is the natural endpoint because you can use it for any health topic, from cardiac output to TCM's idea of qi. The steps stay the same; only the sources and checking tools change. For TCM questions, step 3 might show you that a claim comes from a classical text rather than from clinical trials. That's worth writing down plainly in step 5.</p>
 <p><strong>Practice problem:</strong> You ask an AI how heart rate affects cardiac output. It says that cardiac output equals heart rate times stroke volume: $CO = HR \times SV$. Using a resting heart rate of $70$ beats/min and a stroke volume of $70$ mL/beat, calculate the cardiac output in L/min. Then name one textbook or simulator you could use for step 4.</p>
