@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评测分数与临床安全 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="评测分数与临床安全">评测分数与临床安全</h2>
+<p><strong>先回顾一下直觉</strong></p>
+<p>你可能听说过某个人工智能模型在 MedQA 上拿了高分。MedQA 是一套仿照美国医师执照考试（USMLE）的选择题。分数高，说明模型很会"答题"。可是真正的看病不是做选择题：病人不会把四个选项摆在医生面前。</p>
+<p><strong>看看这个概念的结构</strong></p>
+<p>考试和临床面对的是两类不同的任务：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">考试题目</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">真实问诊</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">信息已经写全</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">信息残缺，要靠追问补齐</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">四选一，总有一个正确答案</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有时正确的做法是"马上去急诊"</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">题目本身是安全的</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">用户可能提出危险的请求</td>
+    </tr>
+  </tbody>
+</table>
+<p>所以，评价一个医疗模型至少要分开看三种能力：</p>
+<li><strong>会问</strong>：信息不够时，主动问年龄、症状持续多久、正在吃什么药。</li>
+<li><strong>识别危险信号</strong>：比如胸痛并向左臂扩散、突然说话含糊，这些是需要立即就医的"红旗症状"。</li>
+<li><strong>拒绝不安全的请求</strong>：例如有人问如何超量服药，模型应当拒绝回答，并提供求助途径。</li>
+<p><strong>一条简单的规律</strong></p>
+<p>考试分数用的是准确率这一标准定义：</p>
+$$
+\text{准确率} = \frac{\text{答对的题数}}{\text{总题数}}
+$$
+<p>这个数字只描述"答题"这一种能力。安全要另外测量，比如统计模型漏掉了多少个危险信号。漏掉一次红旗症状，后果可能比答错十道题严重得多。所以记住一句话：<strong>分数高说明会考试，不等于看病安全。</strong></p>
+<p><strong>练习题</strong></p>
+<p>某模型在 1000 道 MedQA 题中答对 870 道。研究人员又给它 20 段含有红旗症状的模拟对话，它有 6 段没有建议病人立即就医。</p>
+<p>(1) 计算它的考试准确率。 (2) 计算它漏掉危险信号的比例。 (3) 用一两句话说明：如果你是医院负责人，你更担心哪个数字？为什么？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

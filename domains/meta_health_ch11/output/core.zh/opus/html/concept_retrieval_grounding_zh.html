@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>检索增强与有据可依 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="检索增强与有据可依">检索增强与有据可依</h2>
+<p><strong>先回顾一下</strong></p>
+<p>你已经知道，大语言模型有时会"一本正经地胡说八道"，这叫幻觉。它能说得很流利，但流利不等于正确。那该怎么办？一个办法是：先别让它凭记忆作答，而是先把可靠的资料找出来，再让它根据这些资料回答。</p>
+<p><strong>这个方法由哪几步组成</strong></p>
+<p>这种做法叫检索增强生成（RAG），大致分三步：</p>
+<li><strong>检索</strong>：根据你的问题，从资料库里找出最相关的几段内容。资料库可以是医学指南、研究论文，也可以是你自己的课堂笔记。</li>
+<li><strong>增强</strong>：把找到的段落和你的问题一起交给模型，并明确要求它"只根据这些资料回答"。</li>
+<li><strong>生成并引用</strong>：模型写出答案，同时标出每句话来自哪一段资料，比如"［来源2］"。</li>
+<p>关键在第三步。有了引用，你就能翻回原文核对，不必盲目相信模型。不过 RAG 只能减少幻觉，不能消除幻觉：资料本身可能过时，检索可能找错段落，模型也可能把原文意思理解偏了。</p>
+<p><strong>一条简单的规则</strong></p>
+<p>用文字来说就是：<strong>没有来源的说法先存疑；有来源的说法，也要亲自打开来源核对一遍。</strong>核对时可以问自己三个问题：</p>
+<li>引用的那段原文里真的有这句话吗？</li>
+<li>来源可靠吗？（例如官方膳食指南就比匿名帖子可靠）</li>
+<li>来源够新吗？</li>
+<p><strong>练习题</strong></p>
+<p>你问一个 RAG 助手："青少年每天应该睡多久？"它回答："青少年每天需要 8–10 小时睡眠［来源1］，睡前喝牛奶能让睡眠时间翻倍［来源2］。"你打开资料一看，来源1 是美国睡眠医学会的建议，原文确实写着 8–10 小时；来源2 只写了"部分人觉得睡前喝温牛奶有助于放松"。</p>
+<p>请回答： (a) 哪句话有可靠依据？ (b) 哪句话是模型夸大了原文？它错在哪里？ (c) 这个例子说明了 RAG 的什么局限？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

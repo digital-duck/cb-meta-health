@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General vs Specialized Models | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="general-vs-specialized-models">General vs Specialized Models</h2>
+<p>Earlier you saw that an AI model is like a student who learned from a huge pile of text. A "general" model read widely: science, history, recipes, conversations. A "specialized" model took a general model and kept studying, here on medical textbooks and clinical notes. That process is called <strong>fine-tuning</strong>. You might guess the specialist always wins on health questions. Often it doesn't.</p>
+<p><strong>Why the general model can keep up</strong></p>
+<p>Strong open general models such as Llama, Qwen and Gemma already read a lot of medical material during training. New versions come out often, and each one usually improves on reasoning. A medical fine-tune is often built on an <em>older</em> base model. By the time it is released, a newer general model may score just as well on medical question-answering tests, or better. The word "medical" in a model's name is a label, not proof.</p>
+<p><strong>How to choose</strong></p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Factor</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Question to ask</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Recent benchmarks</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">How does it score on current medical question tests?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Language support</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Does it handle the language your users speak?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Size</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Will it fit on the computer you have?</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">License</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Are you allowed to use it for your purpose?</td>
+    </tr>
+  </tbody>
+</table>
+<p>Size has a real rule. The memory a model needs is roughly its number of parameters times the bytes stored for each one:</p>
+$$
+\text{memory} \approx \text{parameters} \times \text{bytes per parameter}
+$$
+<p>At 16-bit precision each parameter takes 2 bytes, so an 8-billion-parameter model needs about $8 \times 10^9 \times 2 = 16$ GB. That doesn't count extra working memory.</p>
+<p>Even the best model can be confidently wrong. Health answers from any AI still need checking by a qualified person.</p>
+<p><strong>Practice problem</strong></p>
+<p>Your school laptop's graphics card has 12 GB of memory. You're choosing between a 7-billion-parameter medical fine-tune and a 4-billion-parameter general model. The general model scored higher on a medical quiz benchmark released this year. Both run at 16-bit precision.</p>
+<li>How much memory does each model need?</li>
+<li>Which one fits, and which would you pick? Give two reasons.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

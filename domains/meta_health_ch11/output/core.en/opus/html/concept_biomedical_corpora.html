@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biomedical Text Corpora | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="biomedical-text-corpora">Biomedical Text Corpora</h2>
+<p>You already know that a medical AI model learns by reading huge amounts of text, much as a student learns from a library. That collection of text is called a <strong>corpus</strong> (plural: <em>corpora</em>). What a model reads shapes what it knows and how it writes.</p>
+<p><strong>The main biomedical corpora</strong></p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Corpus</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What it contains</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Typical size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed abstracts</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Short summaries of research papers, often 200–300 words each</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">More than 35 million citations</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central (PMC)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Complete, free-to-read research papers</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Millions of full-text articles</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Clinical guidelines</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Official advice on diagnosing and treating conditions, from groups such as the WHO</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Thousands of documents</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Textbooks</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Organized explanations of anatomy, physiology, pharmacology</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Hundreds of books</td>
+    </tr>
+  </tbody>
+</table>
+<p>Each source teaches something different. Abstracts give a model <strong>breadth</strong>: it sees almost every disease, drug, and gene name in use. Full-text papers give it <strong>depth</strong>: methods, results tables, and careful reasoning. Guidelines show it <strong>how doctors actually decide</strong> what to do. Textbooks supply <strong>foundations</strong>, the settled background knowledge that research papers take for granted.</p>
+<p><strong>Quality matters as much as quantity</strong></p>
+<p>More text isn't automatically better. Some older papers report findings that were later overturned, and guidelines get updated as evidence changes. A model trained only on outdated text can confidently repeat outdated advice. That's why builders often give extra weight to high-quality sources and keep track of publication dates.</p>
+<p><strong>A useful pattern:</strong> to estimate a corpus's size, multiply the number of documents by the average length of each one. Size is usually counted in words or in <em>tokens</em>, the small chunks of text a model actually reads.</p>
+$$
+\text{total words} = \text{number of documents} \times \text{average words per document}
+$$
+<p><strong>Practice problem</strong></p>
+<p>A student builds a small corpus from 2,000 PubMed abstracts that average 250 words each, plus 50 full-text papers that average 4,000 words each.</p>
+<li>How many words come from the abstracts?</li>
+<li>How many come from the full-text papers?</li>
+<li>Which source supplies more words, and what does each one give the model that the other doesn't?</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脑与奇恒之腑 | Meta Health Ch10</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="脑与奇恒之腑">脑与奇恒之腑</h2>
+<p><strong>先回顾一下</strong>：前面我们学过，中医把内脏分成两大类。五脏（心、肝、脾、肺、肾）负责"藏"，也就是储存精气；六腑（胃、小肠、大肠、膀胱、胆、三焦）负责"泻"，也就是传送和排出食物与废物。可是有几个器官放进哪一类都不合适，脑就是其中之一。</p>
+<p><strong>再看这套分类的结构</strong>：《素问·五脏别论》另立了一组"奇恒之腑"，"奇恒"的意思是"不同于平常"。它一共包括六个：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">奇恒之腑</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">像腑的地方（形态）</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">像脏的地方（功能）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">脑</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">中空，有腔</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">藏髓，不排泄</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">髓、骨、脉</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">呈管状或中空</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">藏精、藏血</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">胆</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">中空的囊</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">储藏胆汁（古称"精汁"）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">女子胞（子宫）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">中空</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">孕育胎儿</td>
+    </tr>
+  </tbody>
+</table>
+<p>中医认为，脑由髓汇聚而成，《灵枢·海论》称之为"髓海"。明代李时珍提出"脑为元神之府"，清代王清任更明确地说记忆在脑而不在心。不过，中医的主流理论始终坚持"心主神明"，把思维和情志归到心上。现代神经科学已经证实，思考、记忆和情绪都是大脑的功能，所以在这一点上，那几位后来的医家比主流理论更接近事实。</p>
+<p><strong>规律</strong>：判断一个器官是不是奇恒之腑，要同时看两个条件：<strong>形态像腑（中空），功能像脏（只藏不泻）</strong>。两个条件都满足才算，缺一个都不行。</p>
+<p><strong>练习题</strong>：胆既列在六腑里，又列在奇恒之腑里。请用上面的两个条件，各用一句话说明：（1）它为什么能算作腑；（2）它为什么又能算作奇恒之腑。提示：想一想胆汁最后去了哪里。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch10: Mind, Spirit and Body (形神合一) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

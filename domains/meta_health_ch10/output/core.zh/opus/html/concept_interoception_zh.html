@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内感受 | Meta Health Ch10</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="内感受">内感受</h2>
+<p><strong>先回顾一下</strong>：你紧张时会感到心跳加快、手心出汗、胃里“打结”。大脑一直在接收来自身体内部的信号，这种对身体内部状态的感知叫作<strong>内感受</strong>。</p>
+<p><strong>深入看看它的结构</strong>：内感受大致分三步。</p>
+<li><strong>信号来源</strong>：心脏、肺、胃肠、膀胱、肌肉等器官里的感受器，会检测压力、牵拉、温度和化学变化。</li>
+<li><strong>传送路线</strong>：信号主要经过迷走神经和脊髓上传，先到脑干，再到丘脑，最后到达大脑的<strong>岛叶</strong>。岛叶常被看作内感受的“汇总中心”。</li>
+<li><strong>解读</strong>：大脑会把身体信号和当时的情境放在一起判断。同样是心跳 $120$ 次/分钟，刚跑完步时大脑会认为是“运动后的正常反应”，考试前则可能把它解读成“我很焦虑”。所以，情绪不只是大脑想出来的，也和大脑怎样读取身体信号有关。</li>
+<p><strong>一个可以测量的规律</strong>：科学家常用“心跳计数任务”测量内感受的准确度。受试者不摸脉搏，只凭感觉默数一段时间内的心跳次数，同时用仪器记录实际次数。准确度的计算公式是：</p>
+$$
+\text{准确度} = 1 - \frac{\left|\,\text{实际心跳数} - \text{自数心跳数}\,\right|}{\text{实际心跳数}}
+$$
+<p>准确度越接近 $1$，说明这个人对自己心跳的感知越准。不同的人差别很大，而且练习呼吸觉察等方法可能会让感知变得更清楚。这个测试方法本身也有争议，因为有些人会靠“估计”心率来作答，而不是真正感觉到心跳。</p>
+<p><strong>练习题</strong>：小林安静地坐了 $30$ 秒，凭感觉数到 $28$ 次心跳，仪器记录的实际次数是 $35$ 次。 (a) 计算小林的内感受准确度。 (b) 他这 $30$ 秒的实际心跳数相当于每分钟多少次？这在青少年静息心率的正常范围（大约 $60$–$100$ 次/分钟）之内吗？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch10: Mind, Spirit and Body (形神合一) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

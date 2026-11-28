@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM and Chinese Medical Text | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tcm-and-chinese-medical-text">TCM and Chinese Medical Text</h2>
+<p>You already know that a language model learns by reading huge amounts of text. A model that answers questions about TCM learns the same way: it reads Chinese medical writing and picks up how words like qi (气), meridians (经络, jingluo) and pattern (证, zheng) are used.</p>
+<p><strong>Three kinds of text</strong></p>
+<p>Most of this material falls into three groups, and each one teaches a model something different:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Source type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Examples</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What a model picks up</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Classical works</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><em>Huangdi Neijing</em> (Yellow Emperor's Inner Classic), <em>Shanghan Lun</em> (Treatise on Cold Damage), <em>Bencao Gangmu</em> (Compendium of Materia Medica)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Core terms and the theory built from them, written in old, compressed classical Chinese</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Clinical records</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Case records (医案) from doctors, past and present</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">How a pattern is named from symptoms, tongue and pulse, and which herbs were then prescribed</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Modern Q&A</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Online consultations, textbooks, licensing-exam questions</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Everyday modern wording and a question-then-answer format</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>The pattern to remember</strong></p>
+<p>A model learns how a word is used. It does not learn whether the idea behind the word is true. If a word like "qi" shows up in thousands of passages, the model gets good at using it fluently in sentences like the ones it read. Being fluent is not the same as having medical evidence. Many TCM concepts, meridians among them, have no confirmed physical structure, and controlled trials don't support many classical claims. A model that writes confidently about them is repeating the texts it read. It is not confirming anything.</p>
+<p>Each source type also has its own blind spots. Classical works are often unclear and are read in different ways by different commentators. Case records tend to keep the successes and leave out the failures. Online Q&A ranges from careful to plainly wrong.</p>
+<p><strong>Practice problem</strong></p>
+<p>Sort each item into one of the three source types: (a) a 1920s doctor's notes on treating a patient's cough; (b) a forum post that asks "What does damp-heat mean?" and the reply under it; (c) a passage from the <em>Shanghan Lun</em>.</p>
+<p>Then choose one of the three and write a sentence explaining why a model trained mostly on that source type might give a misleading answer.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

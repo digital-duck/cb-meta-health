@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通用模型与专用模型 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="通用模型与专用模型">通用模型与专用模型</h2>
+<p><strong>先回顾一下</strong></p>
+<p>上一节我们知道，开源大语言模型可以下载到自己的电脑上运行。你可能会想：既然要回答健康问题，是不是应该挑名字里带"医学"（Medical）的模型？这个直觉很自然，但并不总是对的。</p>
+<p><strong>深入看看这两类模型</strong></p>
+<li><strong>通用模型</strong>：比如 Llama、Qwen、Gemma。它们用海量、多样的文本训练，覆盖很多领域，其中也包括大量医学教材和科普文章。</li>
+<li><strong>专用模型</strong>：在某个通用模型的基础上，再用医学数据做"微调"（fine-tune）得到。</li>
+<p>问题在于，模型更新得很快。一个医学微调模型，往往是在一年多前的旧通用模型上做的；而新一代通用模型整体能力更强，在医学问答测试中常常追平、甚至超过这些旧的专用模型。所以名字里写着"医学"，只说明它的来历，不能保证它更好。</p>
+<p><strong>选择模型的规则</strong></p>
+<p>挑模型时，看这四点，不看名字：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">看什么</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">要问的问题</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">最新评测成绩</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">在近期的医学问答基准测试上表现如何？</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">语言支持</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">能不能用中文准确地回答？</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">模型大小</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">你的电脑内存或显存装得下吗？</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">许可证</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">允许你这样使用吗（比如学校项目、商业用途）？</td>
+    </tr>
+  </tbody>
+</table>
+<p>还要记住一点：不管选哪个模型，它的回答都只能当作学习参考，不能代替医生的诊断。</p>
+<p><strong>练习题</strong></p>
+<p>你的电脑有 16 GB 内存，想做一个中文健康问答小助手。现在有两个候选：</p>
+<li>模型 A：名叫"某某-Medical"，基于两年前的通用模型微调，主要用英文训练，需要 12 GB 内存。</li>
+<li>模型 B：今年发布的通用模型，中文能力强，在最新医学问答评测中得分比 A 高，需要 8 GB 内存，许可证允许教育用途。</li>
+<p>请用上面表格里的四点逐项比较，说说你会选哪个，为什么。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

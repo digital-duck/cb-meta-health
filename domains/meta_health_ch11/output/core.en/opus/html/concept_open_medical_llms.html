@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Medical LLMs | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="open-medical-llms">Open Medical LLMs</h2>
+<p>A general large language model learns from a huge mix of text from the internet. An open medical LLM starts from one of those general models and is then trained further on medical text. Think of a student who finishes general school and then goes on to medical school. "Open-weight" means the model's learned numbers, called weights, are published. Anyone can download the model, run it on their own computer, and study or adjust it.</p>
+<p><strong>How these models are built.</strong> Most open medical LLMs follow the same three steps:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What happens</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1. Base model</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Start from a general open model</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 2, Llama 3, Mistral, Gemma</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2. Domain adaptation</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Keep training on biomedical text such as research papers, textbooks and clinical guidelines</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central articles</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3. Instruction tuning</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Teach the model to answer questions in a helpful format</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Medical exam-style Q&A</td>
+    </tr>
+  </tbody>
+</table>
+<p>Here is how some well-known models map onto these steps:</p>
+<li><strong>Meditron</strong> (EPFL): built on Llama 2 and trained further on PubMed papers and clinical practice guidelines.</li>
+<li><strong>BioMistral</strong>: built on Mistral and trained on PubMed Central articles.</li>
+<li><strong>OpenBioLLM</strong>: built on Llama 3 and tuned for biomedical tasks.</li>
+<li><strong>PMC-LLaMA</strong>: built on LLaMA and trained on medical papers and textbooks.</li>
+<li><strong>MedGemma</strong> (Google): built on Gemma. It has a multimodal version that can read medical images such as X-rays alongside text.</li>
+<p><strong>The pattern to remember:</strong> a medical model inherits the strengths, weaknesses and <em>license</em> of its base model, plus whatever its medical training adds. Models are updated and relicensed often, so check the current version and license before using one. Some licenses restrict commercial or clinical use. A high score on a medical exam benchmark does not mean a model is safe to use with real patients. None of these models replaces a doctor.</p>
+<p><strong>Practice problem:</strong> A school science club wants a model that can describe what it sees in a chest X-ray image for a class project. Which model above is the best fit, and why? Name two things the club should check before downloading it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

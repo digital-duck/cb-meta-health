@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开放权重与许可 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="开放权重与许可">开放权重与许可</h2>
+<p><strong>回顾直觉</strong></p>
+<p>你已经知道，大语言模型是靠训练得到的一大堆数字来工作的，这些数字叫做“权重”。所谓“开放权重”的模型，就是开发者把这些训练好的权重公开发布出来。你可以把它下载到自己的电脑上，在本地运行，不用联网，也不用付费调用别人的服务器。</p>
+<p><strong>深入结构</strong></p>
+<p>“能下载”并不等于“想怎么用都行”。每个开放权重模型都附带一份<strong>许可协议</strong>，规定了你可以做什么、不可以做什么。常见的有三类：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">许可类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">能否本地运行</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">能否商用</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">典型例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">宽松开源许可（如 Apache 2.0、MIT）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">许多 Qwen、Mistral 模型</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">带限制的社区许可</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有条件（如用户数上限、禁止某些用途）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Llama 系列</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">仅限研究许可</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不可以</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">部分学术发布的模型</td>
+    </tr>
+  </tbody>
+</table>
+<p>还要注意：“开放权重”不同于“完全开源”。很多模型只公开权重，训练数据和训练代码并不公开。</p>
+<p><strong>一个实用规律</strong></p>
+<p>想在本地运行模型，先估算它要占多少内存。模型文件大小大约等于参数数量乘以每个参数占用的字节数：</p>
+$$
+\text{内存（字节）} \approx \text{参数数量} \times \text{每个参数的字节数}
+$$
+<p>用 16 位精度（FP16）存储时，每个参数占 2 字节；4 位量化后，每个参数大约只占 0.5 字节。</p>
+<p><strong>练习题</strong></p>
+<p>小明想在一台有 8 GB 显存的电脑上运行一个 70 亿（$7 \times 10^9$）参数的模型。</p>
+<li>用 FP16 存储，模型大约需要多少 GB？能装进显存吗？</li>
+<li>换成 4 位量化后，大约需要多少 GB？</li>
+<li>小明打算用这个模型做一个收费的手机应用。如果它的许可协议写着“仅限研究使用”，他可以这样做吗？为什么？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

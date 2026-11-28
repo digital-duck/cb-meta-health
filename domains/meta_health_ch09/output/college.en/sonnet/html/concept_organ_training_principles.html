@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Principles for the Organs | Meta Health Ch09</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="training-principles-for-the-organs">Training Principles for the Organs</h2>
+<p><strong>Definition.</strong> Organs adapt to the demands placed on them. Muscle grows stronger, the gut tolerates more varied food, and the nervous system learns to handle stress, but only when the demand is the right size. The guiding rule is "train, don't overload," built from five principles that apply to every organ system:</p>
+<li><strong>Warm-up:</strong> raise activity gradually before a demanding task.</li>
+<li><strong>Appropriate load:</strong> the stimulus is challenging but within current capacity.</li>
+<li><strong>Progression:</strong> the load increases in small steps as capacity grows.</li>
+<li><strong>Recovery:</strong> adaptation happens during rest, not during the work itself.</li>
+<li><strong>Consistency:</strong> regular, repeated exposure beats occasional extremes.</li>
+<p><strong>Worked example: muscle.</strong> A beginner can comfortably run 20 minutes three times a week and wants to reach 5 km. A common guideline is to raise weekly training volume by no more than about 10%. Starting at $60$ minutes per week:</p>
+$$60 \times 1.10 = 66 \text{ minutes in week 2}$$
+$$66 \times 1.10 \approx 73 \text{ minutes in week 3}$$
+<p>Each week begins with 5 to 10 minutes of walking and easy jogging (warm-up). At least one rest day follows each run (recovery). Skipping weeks and then doing one long run (poor consistency) risks overuse injury. The 10% figure is a rule of thumb, not a law, and individuals vary.</p>
+<p><strong>The same principles in other organs.</strong></p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Principle</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Muscle</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Digestive organs</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Nervous system</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Warm-up</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Light jog before a run</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Small portion or soup before a large meal</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Quiet breathing before a stressful task</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Appropriate load</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Weights you can lift with good form</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Meals sized to appetite and tolerance</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Challenges that stretch focus without panic</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Progression</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Add distance or weight gradually</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Introduce high-fibre foods slowly over weeks</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Lengthen focused study sessions step by step</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Recovery</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Rest days, sleep</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Gaps between meals, no late heavy eating</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Sleep, breaks, time away from screens</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Consistency</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Regular sessions</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Regular meal times</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Regular sleep and wake times</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Problem-solving application.</strong> A student switches overnight from a low-fibre diet to 40 g of fibre per day and develops bloating and cramps. Diagnose which principle was violated. The load jumped without progression. A better plan raises fibre by about 5 g per week, drinks more water alongside, and keeps meal timing regular. Likewise, a student who studies 10 hours the night before an exam, after weeks of little study, breaks consistency and recovery. Spreading 90-minute sessions with breaks across several weeks trains attention far more safely and effectively.</p>
+<p><strong>Warning signs of overload</strong> include pain that lasts beyond a day or two, persistent fatigue, poor sleep, a rising resting heart rate, and digestive upset or irritability. When these appear, reduce the load, extend recovery, and then rebuild gradually.</p>
+<p>In TCM, moderation and regularity in activity, eating and rest are likewise emphasised. The physiological principles above, however, stand on their own evidence from exercise science and nutrition.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch9: The Unified Internal Conditioning Framework (内调一元论) (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

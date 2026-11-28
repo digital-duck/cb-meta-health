@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物学基础模型 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="生物学基础模型">生物学基础模型</h2>
+<p><strong>先回顾一下：</strong> 你可能已经知道，聊天机器人这类大语言模型是读了海量文字之后，学会"猜下一个词"的。科学家想到：生命本身也写着自己的"文字"，比如 DNA 序列、蛋白质序列、细胞里哪些基因正在"开启"。那么，让大模型去读这些生物数据，会怎么样？这样训练出来的模型，就叫生物学基础模型。</p>
+<p><strong>再看它的结构：</strong> 这类模型都分三步。第一步，把生物数据变成"词"。第二步，在海量数据上预训练。第三步，把学到的规律用到具体问题上。下面是三个著名的例子：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">模型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">读的"文字"</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">主要用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">AlphaFold</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">蛋白质的氨基酸序列</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">预测蛋白质折叠成的三维形状</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Geneformer</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">单个细胞中基因的表达排名</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">判断细胞类型，研究疾病相关基因</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">scGPT</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">单细胞的基因表达数据</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">识别细胞、预测基因被干扰后的变化</td>
+    </tr>
+  </tbody>
+</table>
+<p>蛋白质由 20 种氨基酸连成长链，一串氨基酸序列就像一个句子。预训练时，模型常常做"填空练习"：把序列中的某些位置遮住，让模型去猜原来是什么。猜得多了，模型就学到了哪些氨基酸常常搭配出现，以及这些搭配和蛋白质形状有什么关系。</p>
+<p><strong>一个简单的规律：</strong> 生物序列的可能性多得惊人。一条长度为 $n$ 的蛋白质链，每个位置都有 20 种选择，所以可能的序列总数是</p>
+$$
+N = 20^{n}
+$$
+<p>就算 $n = 100$，$20^{100}$ 也远远超过可观测宇宙中原子的数目。所以科学家不可能把每种序列都做实验试一遍，这正是需要模型从数据中总结规律的原因。还要记住：模型的预测只是一种"有根据的猜测"，最终仍要靠实验来验证。</p>
+<p><strong>练习题：</strong> 一条很短的肽链只有 3 个氨基酸。 (1) 它一共有多少种可能的序列？ (2) 如果长度增加到 4 个氨基酸，可能的序列数会变成原来的多少倍？</p>
+<p>（提示：用上面的公式 $N = 20^{n}$ 算一算。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
