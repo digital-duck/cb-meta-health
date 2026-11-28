@@ -3832,5 +3832,559 @@
       }
     ],
     "default_level": "core"
+  },
+  {
+    "id": "meta_health_ch10",
+    "name": "Ch10: Mind, Spirit and Body (形神合一)",
+    "description": "Mental health through both lenses: the TCM view of spirit (神), the heart-governs-spirit and brain models of mind, the five spirits and organs, heart-kidney disharmony and sleep, Baduanjin as moving meditation, body-to-mind pathways, and an honest guide to when to seek professional help.",
+    "i18n": {
+      "zh": {
+        "name": "第十章 形神合一：心、神与身",
+        "description": "以中西两种视角看心理健康：中医的神、心主神明与脑的两种心智模型、五神脏、心肾不交与失眠、八段锦的动中求静、由身及心的通路，以及何时应寻求专业帮助。"
+      }
+    },
+    "capstone": "daily_mind_body_practice",
+    "nodes": 17,
+    "edges": 23,
+    "primitives": 8,
+    "concepts": 8,
+    "applications": 1,
+    "tags": [
+      "health",
+      "mind"
+    ],
+    "has_navigator": true,
+    "has_book": true,
+    "books": [
+      {
+        "target": "daily_mind_body_practice",
+        "file": "output/core.en/opus/html/book_daily_mind_body_practice.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "target": "daily_mind_body_practice",
+        "file": "output/core.zh/opus/html/book_daily_mind_body_practice_zh.html",
+        "model": "opus",
+        "language": "zh"
+      }
+    ],
+    "generated_concepts": [
+      {
+        "name": "body_to_mind_pathways",
+        "label": "Body To Mind Pathways",
+        "file": "output/core.en/opus/html/concept_body_to_mind_pathways.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "body_to_mind_pathways_zh",
+        "label": "Body To Mind Pathways Zh",
+        "file": "output/core.zh/opus/html/concept_body_to_mind_pathways_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "brain_extraordinary_organs",
+        "label": "Brain Extraordinary Organs",
+        "file": "output/core.en/opus/html/concept_brain_extraordinary_organs.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "brain_extraordinary_organs_zh",
+        "label": "Brain Extraordinary Organs Zh",
+        "file": "output/core.zh/opus/html/concept_brain_extraordinary_organs_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "common_mental_disorders",
+        "label": "Common Mental Disorders",
+        "file": "output/core.en/opus/html/concept_common_mental_disorders.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "common_mental_disorders_zh",
+        "label": "Common Mental Disorders Zh",
+        "file": "output/core.zh/opus/html/concept_common_mental_disorders_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "daily_mind_body_practice",
+        "label": "Daily Mind Body Practice",
+        "file": "output/core.en/opus/html/concept_daily_mind_body_practice.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "daily_mind_body_practice_zh",
+        "label": "Daily Mind Body Practice Zh",
+        "file": "output/core.zh/opus/html/concept_daily_mind_body_practice_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "depression_in_tcm_and_biomedicine",
+        "label": "Depression In Tcm And Biomedicine",
+        "file": "output/core.en/opus/html/concept_depression_in_tcm_and_biomedicine.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "depression_in_tcm_and_biomedicine_zh",
+        "label": "Depression In Tcm And Biomedicine Zh",
+        "file": "output/core.zh/opus/html/concept_depression_in_tcm_and_biomedicine_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "five_spirits_and_organs",
+        "label": "Five Spirits And Organs",
+        "file": "output/core.en/opus/html/concept_five_spirits_and_organs.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "five_spirits_and_organs_zh",
+        "label": "Five Spirits And Organs Zh",
+        "file": "output/core.zh/opus/html/concept_five_spirits_and_organs_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "five_spirits_shen_hun_po_yi_zhi",
+        "label": "Five Spirits Shen Hun Po Yi Zhi",
+        "file": "output/core.en/opus/html/concept_five_spirits_shen_hun_po_yi_zhi.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "five_spirits_shen_hun_po_yi_zhi_zh",
+        "label": "Five Spirits Shen Hun Po Yi Zhi Zh",
+        "file": "output/core.zh/opus/html/concept_five_spirits_shen_hun_po_yi_zhi_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "form_spirit_unity",
+        "label": "Form Spirit Unity",
+        "file": "output/core.en/opus/html/concept_form_spirit_unity.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "form_spirit_unity_zh",
+        "label": "Form Spirit Unity Zh",
+        "file": "output/core.zh/opus/html/concept_form_spirit_unity_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "heart_and_brain_two_models",
+        "label": "Heart And Brain Two Models",
+        "file": "output/core.en/opus/html/concept_heart_and_brain_two_models.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "heart_and_brain_two_models_zh",
+        "label": "Heart And Brain Two Models Zh",
+        "file": "output/core.zh/opus/html/concept_heart_and_brain_two_models_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "heart_governs_spirit",
+        "label": "Heart Governs Spirit",
+        "file": "output/core.en/opus/html/concept_heart_governs_spirit.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "heart_governs_spirit_zh",
+        "label": "Heart Governs Spirit Zh",
+        "file": "output/core.zh/opus/html/concept_heart_governs_spirit_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "heart_kidney_and_sleep",
+        "label": "Heart Kidney And Sleep",
+        "file": "output/core.en/opus/html/concept_heart_kidney_and_sleep.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "heart_kidney_and_sleep_zh",
+        "label": "Heart Kidney And Sleep Zh",
+        "file": "output/core.zh/opus/html/concept_heart_kidney_and_sleep_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "interoception",
+        "label": "Interoception",
+        "file": "output/core.en/opus/html/concept_interoception.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "interoception_zh",
+        "label": "Interoception Zh",
+        "file": "output/core.zh/opus/html/concept_interoception_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "mindfulness_meditation",
+        "label": "Mindfulness Meditation",
+        "file": "output/core.en/opus/html/concept_mindfulness_meditation.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "mindfulness_meditation_zh",
+        "label": "Mindfulness Meditation Zh",
+        "file": "output/core.zh/opus/html/concept_mindfulness_meditation_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "moving_meditation_baduanjin",
+        "label": "Moving Meditation Baduanjin",
+        "file": "output/core.en/opus/html/concept_moving_meditation_baduanjin.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "moving_meditation_baduanjin_zh",
+        "label": "Moving Meditation Baduanjin Zh",
+        "file": "output/core.zh/opus/html/concept_moving_meditation_baduanjin_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "sleep_architecture",
+        "label": "Sleep Architecture",
+        "file": "output/core.en/opus/html/concept_sleep_architecture.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "sleep_architecture_zh",
+        "label": "Sleep Architecture Zh",
+        "file": "output/core.zh/opus/html/concept_sleep_architecture_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "spirit_shen",
+        "label": "Spirit Shen",
+        "file": "output/core.en/opus/html/concept_spirit_shen.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "spirit_shen_zh",
+        "label": "Spirit Shen Zh",
+        "file": "output/core.zh/opus/html/concept_spirit_shen_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "when_to_seek_professional_help",
+        "label": "When To Seek Professional Help",
+        "file": "output/core.en/opus/html/concept_when_to_seek_professional_help.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "when_to_seek_professional_help_zh",
+        "label": "When To Seek Professional Help Zh",
+        "file": "output/core.zh/opus/html/concept_when_to_seek_professional_help_zh.html",
+        "model": "opus",
+        "language": "zh"
+      }
+    ]
+  },
+  {
+    "id": "meta_health_ch11",
+    "name": "Ch11: Health AI — Open Models and Resources (健康 AI)",
+    "description": "A guide to AI for health learning: how large language models work and fail, open medical and TCM models, general versus specialized models, benchmarks versus clinical safety, simulators and biological foundation models, grounding answers in sources, and safe personal use.",
+    "i18n": {
+      "zh": {
+        "name": "第十一章 健康 AI：开源模型与学习资源",
+        "description": "面向学习的健康 AI 指南：大语言模型的原理与失误、开源医学与中医模型、通用与专用模型、评测分数与临床安全、仿真模型与生物学基础模型、让回答有据可依，以及个人安全使用。"
+      }
+    },
+    "capstone": "health_ai_learning_workflow",
+    "nodes": 17,
+    "edges": 23,
+    "primitives": 8,
+    "concepts": 8,
+    "applications": 1,
+    "tags": [
+      "health",
+      "ai"
+    ],
+    "has_navigator": true,
+    "has_book": true,
+    "books": [
+      {
+        "target": "health_ai_learning_workflow",
+        "file": "output/core.en/opus/html/book_health_ai_learning_workflow.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "target": "health_ai_learning_workflow",
+        "file": "output/core.zh/opus/html/book_health_ai_learning_workflow_zh.html",
+        "model": "opus",
+        "language": "zh"
+      }
+    ],
+    "generated_concepts": [
+      {
+        "name": "benchmark_vs_clinical_safety",
+        "label": "Benchmark Vs Clinical Safety",
+        "file": "output/core.en/opus/html/concept_benchmark_vs_clinical_safety.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "benchmark_vs_clinical_safety_zh",
+        "label": "Benchmark Vs Clinical Safety Zh",
+        "file": "output/core.zh/opus/html/concept_benchmark_vs_clinical_safety_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "biological_foundation_models",
+        "label": "Biological Foundation Models",
+        "file": "output/core.en/opus/html/concept_biological_foundation_models.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "biological_foundation_models_zh",
+        "label": "Biological Foundation Models Zh",
+        "file": "output/core.zh/opus/html/concept_biological_foundation_models_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "biomedical_corpora",
+        "label": "Biomedical Corpora",
+        "file": "output/core.en/opus/html/concept_biomedical_corpora.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "biomedical_corpora_zh",
+        "label": "Biomedical Corpora Zh",
+        "file": "output/core.zh/opus/html/concept_biomedical_corpora_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "digital_physiology_models",
+        "label": "Digital Physiology Models",
+        "file": "output/core.en/opus/html/concept_digital_physiology_models.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "digital_physiology_models_zh",
+        "label": "Digital Physiology Models Zh",
+        "file": "output/core.zh/opus/html/concept_digital_physiology_models_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "domain_adaptation",
+        "label": "Domain Adaptation",
+        "file": "output/core.en/opus/html/concept_domain_adaptation.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "domain_adaptation_zh",
+        "label": "Domain Adaptation Zh",
+        "file": "output/core.zh/opus/html/concept_domain_adaptation_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "general_vs_specialized",
+        "label": "General Vs Specialized",
+        "file": "output/core.en/opus/html/concept_general_vs_specialized.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "general_vs_specialized_zh",
+        "label": "General Vs Specialized Zh",
+        "file": "output/core.zh/opus/html/concept_general_vs_specialized_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "hallucination_and_limits",
+        "label": "Hallucination And Limits",
+        "file": "output/core.en/opus/html/concept_hallucination_and_limits.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "hallucination_and_limits_zh",
+        "label": "Hallucination And Limits Zh",
+        "file": "output/core.zh/opus/html/concept_hallucination_and_limits_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "health_ai_learning_workflow",
+        "label": "Health Ai Learning Workflow",
+        "file": "output/core.en/opus/html/concept_health_ai_learning_workflow.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "health_ai_learning_workflow_zh",
+        "label": "Health Ai Learning Workflow Zh",
+        "file": "output/core.zh/opus/html/concept_health_ai_learning_workflow_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "llm_basics",
+        "label": "Llm Basics",
+        "file": "output/core.en/opus/html/concept_llm_basics.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "llm_basics_zh",
+        "label": "Llm Basics Zh",
+        "file": "output/core.zh/opus/html/concept_llm_basics_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "medical_benchmarks",
+        "label": "Medical Benchmarks",
+        "file": "output/core.en/opus/html/concept_medical_benchmarks.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "medical_benchmarks_zh",
+        "label": "Medical Benchmarks Zh",
+        "file": "output/core.zh/opus/html/concept_medical_benchmarks_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "open_medical_llms",
+        "label": "Open Medical Llms",
+        "file": "output/core.en/opus/html/concept_open_medical_llms.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "open_medical_llms_zh",
+        "label": "Open Medical Llms Zh",
+        "file": "output/core.zh/opus/html/concept_open_medical_llms_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "open_weights_licensing",
+        "label": "Open Weights Licensing",
+        "file": "output/core.en/opus/html/concept_open_weights_licensing.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "open_weights_licensing_zh",
+        "label": "Open Weights Licensing Zh",
+        "file": "output/core.zh/opus/html/concept_open_weights_licensing_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "retrieval_grounding",
+        "label": "Retrieval Grounding",
+        "file": "output/core.en/opus/html/concept_retrieval_grounding.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "retrieval_grounding_zh",
+        "label": "Retrieval Grounding Zh",
+        "file": "output/core.zh/opus/html/concept_retrieval_grounding_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "safe_personal_use",
+        "label": "Safe Personal Use",
+        "file": "output/core.en/opus/html/concept_safe_personal_use.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "safe_personal_use_zh",
+        "label": "Safe Personal Use Zh",
+        "file": "output/core.zh/opus/html/concept_safe_personal_use_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "simulation_vs_language_models",
+        "label": "Simulation Vs Language Models",
+        "file": "output/core.en/opus/html/concept_simulation_vs_language_models.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "simulation_vs_language_models_zh",
+        "label": "Simulation Vs Language Models Zh",
+        "file": "output/core.zh/opus/html/concept_simulation_vs_language_models_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "tcm_language_models",
+        "label": "Tcm Language Models",
+        "file": "output/core.en/opus/html/concept_tcm_language_models.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "tcm_language_models_zh",
+        "label": "Tcm Language Models Zh",
+        "file": "output/core.zh/opus/html/concept_tcm_language_models_zh.html",
+        "model": "opus",
+        "language": "zh"
+      },
+      {
+        "name": "tcm_text_corpora",
+        "label": "Tcm Text Corpora",
+        "file": "output/core.en/opus/html/concept_tcm_text_corpora.html",
+        "model": "opus",
+        "language": "en"
+      },
+      {
+        "name": "tcm_text_corpora_zh",
+        "label": "Tcm Text Corpora Zh",
+        "file": "output/core.zh/opus/html/concept_tcm_text_corpora_zh.html",
+        "model": "opus",
+        "language": "zh"
+      }
+    ]
   }
 ]

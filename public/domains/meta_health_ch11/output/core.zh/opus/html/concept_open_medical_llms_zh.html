@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源医学大模型 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="开源医学大模型">开源医学大模型</h2>
+<p><strong>先回顾一下：</strong> 你已经知道，大语言模型是读过海量文字、能"接着往下写"的程序。"开源"（更准确地说是"开放权重"）指的是模型的参数文件可以公开下载，医院、学校或研究者能在自己的电脑上运行它，病人数据不必上传到别人的服务器。</p>
+<p><strong>再往深处看：</strong> 大多数开源医学模型并不是从零训练的。它们的常见做法是：先拿一个通用的"底座模型"，再用生物医学文本做<strong>继续训练</strong>或<strong>微调</strong>。</p>
+<p>| 模型 | 开发者 | 底座 | 特点 | |---|---|---|---| | Meditron | 瑞士洛桑联邦理工学院（EPFL） | Llama 2 | 用医学指南和论文继续训练 | | BioMistral | 法国学术团队 | Mistral | 用 PubMed Central 论文继续训练 | | OpenBioLLM | Saama 公司 | Llama 3 | 针对生物医学问答微调 | | PMC-LLaMA | 上海交通大学等 | LLaMA | 读过数百万篇医学论文 | | MedGemma | 谷歌 | Gemma | 有能看医学图像的多模态版本 |</p>
+<p><strong>一个简单的规律：</strong> 模型的大小通常用参数数量表示，例如"7B"就是约 70 亿个参数。运行模型所需的内存可以粗略估算：</p>
+$$
+\text{内存（字节）} \approx \text{参数数量} \times \text{每个参数占用的字节数}
+$$
+<p>16 位精度下每个参数占 2 字节，压缩（量化）到 4 位后约占 0.5 字节。</p>
+<p>还要记住两件事：第一，这些模型会更新换代，许可证也各不相同，有的禁止商业使用或临床使用，用之前一定要查清当前版本和许可条款；第二，它们在考试题上的分数高，不代表能替代医生，回答仍可能出错，必须由专业人员核实。</p>
+<p><strong>练习题：</strong> 一所学校想在电脑上运行一个 7B 的医学模型。 (1) 用 16 位精度运行，大约需要多少 GB 内存？（提示：$1\ \text{GB} \approx 10^9$ 字节） (2) 量化到 4 位后呢？ (3) 说出一个在下载模型前必须检查的项目。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

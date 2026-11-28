@@ -75,6 +75,20 @@ domains:
     description:
       en: "The synthesis: movement, eating, mind and rhythm as one continuous practice of conditioning the internal organs and circulation. One Five-Phase integration matrix, training principles applied to organs, personalization, self-observation, an honest evidence-and-safety lens, and the daily Meta-Health protocol."
       zh: "综合篇：把运动、饮食、心神与节律视为调理内脏与循环的同一项连续练习。一张五行整合矩阵、应用于脏腑的训练原则、个体化、自我观察、诚实的证据与安全视角，以及每日元健康方案。"
+  meta_health_ch10:
+    name:
+      en: "Ch10: Mind, Spirit and Body (形神合一)"
+      zh: "第十章 形神合一：心、神与身"
+    description:
+      en: "Mental health through both lenses: the TCM view of spirit (神), the heart-governs-spirit and brain models of mind, the five spirits and organs, heart-kidney disharmony and sleep, Baduanjin as moving meditation, body-to-mind pathways, and an honest guide to when to seek professional help."
+      zh: "以中西两种视角看心理健康：中医的神、心主神明与脑的两种心智模型、五神脏、心肾不交与失眠、八段锦的动中求静、由身及心的通路，以及何时应寻求专业帮助。"
+  meta_health_ch11:
+    name:
+      en: "Ch11: Health AI — Open Models and Resources (健康 AI)"
+      zh: "第十一章 健康 AI：开源模型与学习资源"
+    description:
+      en: "A guide to AI for health learning: how large language models work and fail, open medical and TCM models, general versus specialized models, benchmarks versus clinical safety, simulators and biological foundation models, grounding answers in sources, and safe personal use."
+      zh: "面向学习的健康 AI 指南：大语言模型的原理与失误、开源医学与中医模型、通用与专用模型、评测分数与临床安全、仿真模型与生物学基础模型、让回答有据可依，以及个人安全使用。"
 
 # One entry per concept id — a concept re-declared in a later chapter keeps the
 # same label everywhere. Without a label, the node id's title-case is used.
@@ -600,3 +614,98 @@ concepts:
   daily_meta_health_protocol:
     en: The Daily Meta-Health Protocol (元健康)
     zh: 日常元健康方案
+  # ── ch10 mind, spirit and body ──
+  heart_governs_spirit:
+    en: The Heart Governs the Spirit (心主神明)
+    zh: 心主神明
+  brain_extraordinary_organs:
+    en: The Brain and the Extraordinary Organs (奇恒之腑)
+    zh: 脑与奇恒之腑
+  five_spirits_shen_hun_po_yi_zhi:
+    en: The Five Spirits (五神)
+    zh: 五神（神魂魄意志）
+  mindfulness_meditation:
+    en: Mindfulness and Meditation
+    zh: 正念与冥想
+  common_mental_disorders:
+    en: Depression and Anxiety Basics
+    zh: 抑郁与焦虑基础
+  form_spirit_unity:
+    en: Form and Spirit as One (形神合一)
+    zh: 形神合一
+  heart_and_brain_two_models:
+    en: Heart and Brain — Two Models of Mind
+    zh: 心与脑：两种心智模型
+  five_spirits_and_organs:
+    en: Five Spirits and Five Organs (五神脏)
+    zh: 五神脏
+  heart_kidney_and_sleep:
+    en: Heart–Kidney Disharmony and Sleep
+    zh: 心肾不交与失眠
+  body_to_mind_pathways:
+    en: Body-to-Mind Pathways
+    zh: 由身及心的通路
+  moving_meditation_baduanjin:
+    en: Baduanjin as Moving Meditation
+    zh: 八段锦：动中求静
+  depression_in_tcm_and_biomedicine:
+    en: Low Mood in TCM and Biomedicine (郁证)
+    zh: 郁证与抑郁症：两种语言
+  when_to_seek_professional_help:
+    en: When to Seek Professional Help
+    zh: 何时寻求专业帮助
+  daily_mind_body_practice:
+    en: The Daily Mind–Body Practice (养神)
+    zh: 日常养神方案
+  # ── ch11 health AI ──
+  llm_basics:
+    en: Large Language Model Basics
+    zh: 大语言模型基础
+  hallucination_and_limits:
+    en: Hallucination and Limits
+    zh: 幻觉与局限
+  biomedical_corpora:
+    en: Biomedical Text Corpora
+    zh: 生物医学语料
+  medical_benchmarks:
+    en: Medical Benchmarks
+    zh: 医学评测基准
+  open_weights_licensing:
+    en: Open Weights and Licenses
+    zh: 开放权重与许可
+  tcm_text_corpora:
+    en: TCM and Chinese Medical Text
+    zh: 中医与中文医学语料
+  digital_physiology_models:
+    en: Digital Physiology Models
+    zh: 数字生理模型
+  biological_foundation_models:
+    en: Biological Foundation Models
+    zh: 生物学基础模型
+  domain_adaptation:
+    en: Domain Adaptation
+    zh: 领域适配
+  open_medical_llms:
+    en: Open Medical LLMs
+    zh: 开源医学大模型
+  general_vs_specialized:
+    en: General vs Specialized Models
+    zh: 通用模型与专用模型
+  tcm_language_models:
+    en: TCM Language Models
+    zh: 中医语言模型
+  benchmark_vs_clinical_safety:
+    en: Benchmark Score vs Clinical Safety
+    zh: 评测分数与临床安全
+  simulation_vs_language_models:
+    en: Simulators vs Language Models
+    zh: 仿真模型与语言模型
+  retrieval_grounding:
+    en: Retrieval and Grounding (RAG)
+    zh: 检索增强与有据可依
+  safe_personal_use:
+    en: Safe Personal Use of Health AI
+    zh: 个人安全使用健康 AI
+  health_ai_learning_workflow:
+    en: The Health-AI Learning Workflow
+    zh: 健康 AI 学习工作流

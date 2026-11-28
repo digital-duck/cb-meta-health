@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大语言模型基础 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="大语言模型基础">大语言模型基础</h2>
+<p><strong>回顾一下直觉</strong></p>
+<p>你可能已经用过聊天机器人：输入一个问题，它几秒钟就写出一段通顺的回答。大语言模型（LLM）看起来像是"什么都懂"，但它做的事情其实非常单一：<strong>猜下一个词</strong>。</p>
+<p><strong>拆开看它的结构</strong></p>
+<p>模型不是按"字"或"词"读文本，而是先把文本切成一个个小片段，叫做<strong>词元</strong>（token）。比如"血糖升高"可能被切成"血糖"和"升高"两个词元。</p>
+<p>模型本身是一个巨大的神经网络，用海量文本训练过。训练时它反复练习一件事：看到前面的词元，预测下一个最可能出现的词元。猜错了就调整内部的参数，参数数量可以达到几千亿个。</p>
+<p>生成回答时，模型一次只产出一个词元，把它接在后面，再预测下一个，一直重复到回答结束。</p>
+<p><strong>核心规律</strong></p>
+<p>模型给每个可能的下一个词元打一个概率，写成：</p>
+$$
+P(\text{下一个词元} \mid \text{前面所有词元})
+$$
+<p>竖线"$\mid$"读作"在……的条件下"。模型从概率高的词元里挑一个输出。</p>
+<p>这引出一个关键事实：<strong>模型挑的是"听起来最顺"的内容，不保证是"真的"内容。</strong> 它不是数据库，不会去查证事实。所以它可能一本正经地编出一个并不存在的研究或剂量，这种现象叫做"幻觉"。遇到健康问题时，一定要拿可靠来源核对它的回答。</p>
+<p><strong>练习题</strong></p>
+<p>模型读到"成年人静息心率的正常范围大约是每分钟……"，给出下面几个候选词元的概率：</p>
+<p>| 候选词元 | 概率 | |---|---| | 60到100次 | $0.72$ | | 40到60次 | $0.15$ | | 120到160次 | $0.08$ | | 其他 | $0.05$ |</p>
+<li>如果模型总是选概率最高的词元，它会输出哪一个？</li>
+<li>所有候选的概率加起来是多少？为什么一定是这个数？</li>
+<li>假如训练文本里大量出现某条错误说法，这张概率表可能会怎样变化？这说明了什么？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

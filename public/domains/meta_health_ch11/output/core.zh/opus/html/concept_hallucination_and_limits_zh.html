@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幻觉与局限 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="幻觉与局限">幻觉与局限</h2>
+<p><strong>先回顾一下：</strong> 大语言模型（LLM）的原理是根据大量文本"预测下一个词"。它擅长写出通顺、像专家说的话，但通顺不等于正确。</p>
+<p><strong>深入看看它的结构：</strong> LLM 在健康问题上主要会犯两类错误。</p>
+<p>| 类型 | 是什么 | 例子 | |---|---|---| | 幻觉 | 编造听起来很真实的内容 | 一篇不存在的论文、一个错误的药物剂量、一个虚构的"研究表明" | | 信息缺失 | 不了解你本人的情况 | 没给你做过检查，不知道你的病史、过敏史、正在吃的药，也看不到你的化验结果 |</p>
+<p>第一类错误最危险的地方在于，模型说错话时的语气和说对话时一样自信。它不会因为没把握就犹豫，所以你没法靠"它听起来很确定"来判断真假。第二类错误则说明：就算模型掌握的知识完全正确，它也只能给一般性的建议。比如，正常空腹血糖大约在 3.9–6.1 mmol/L 之间，这是常识；可你自己的数值到底意味着什么，还要看你的年龄、用药情况和其他检查结果，这需要医生来判断。</p>
+<p><strong>一条简单的规则（用文字表述）：</strong> AI 的回答可以当作提问的起点，但不能当作最终结论。遇到以下三种情况，一定要去核实：</p>
+<li>涉及<strong>具体数字</strong>，比如剂量、次数、时间；</li>
+<li>提到<strong>来源</strong>，比如"某某研究""某某指南"，要去查它是否真的存在；</li>
+<li>涉及<strong>你个人的决定</strong>，比如要不要停药、要不要去医院。</li>
+<p>核实的途径有：药品说明书、权威机构的网站，以及医生或药师。</p>
+<p><strong>练习题：</strong> 小林问 AI："我感冒了，布洛芬一天最多能吃多少？"AI 很肯定地给了一个数字，还说"根据2021年《柳叶刀》的研究"。 （1）这个回答里有哪两处需要核实？ （2）小林还有哪些个人信息是 AI 不知道、但会影响答案的？请至少写出两条。 （3）小林最可靠的下一步应该怎么做？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

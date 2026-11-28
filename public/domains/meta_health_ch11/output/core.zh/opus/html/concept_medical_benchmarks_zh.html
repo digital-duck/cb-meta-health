@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医学评测基准 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="医学评测基准">医学评测基准</h2>
+<p><strong>先回顾一下</strong></p>
+<p>我们已经知道，人工智能模型可以回答医学问题。可是，怎么判断一个模型比另一个"更懂医学"呢？研究者的办法和学校考试很像：准备一套固定的题目，让所有模型都来答，然后比较得分。这样一套标准化的题目，就叫做<strong>医学评测基准</strong>。</p>
+<p><strong>深入看看它的结构</strong></p>
+<p>常见的医学评测基准有两个例子：</p>
+<p>| 基准名称 | 题目来源 | 题型 | 主要考查 | |---|---|---|---| | MedQA | 仿照美国执业医师资格考试等医学考试的题目 | 多项选择（每题4到5个选项） | 医学知识记忆与临床推理 | | PubMedQA | 根据 PubMed 医学论文摘要提出的问题 | 回答"是 / 否 / 也许" | 读懂研究证据并作出判断 |</p>
+<p>每个基准都有三个要素：<strong>固定的题目集</strong>、<strong>标准答案</strong>和<strong>统一的评分方法</strong>。正因为题目和评分方法都一样，不同模型的成绩才能放在一起比较。</p>
+<p>不过要注意一个关键点：这些基准考的是"答题能力"，并不考查模型在真实医疗中是否安全。真实的病人不会给出四个选项。他们的描述可能含糊、不完整，而一次错误的建议就可能造成伤害。所以，即使模型考了高分，也不能说明它可以直接用来给病人看病。</p>
+<p><strong>简单的规则：准确率</strong></p>
+<p>大多数医学评测基准用<strong>准确率</strong>来评分：</p>
+$$
+\text{准确率} = \frac{\text{答对的题数}}{\text{题目总数}} \times 100\%
+$$
+<p>比较两个模型时，必须用<strong>同一套题目</strong>算准确率，比较才公平。</p>
+<p><strong>练习题</strong></p>
+<p>某个模型在 MedQA 的一个测试集上作答，共有 $1273$ 道题，答对了 $1018$ 道。</p>
+<li>计算它的准确率（保留一位小数）。</li>
+<li>另一个模型在 PubMedQA 上的准确率是 $82\%$。能不能据此说第二个模型"更懂医学"？请用一两句话说明理由。</li>
+<li>如果一个模型的准确率达到 $90\%$，是否就说明医院可以放心让它直接诊断病人？为什么？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医与中文医学语料 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="中医与中文医学语料">中医与中文医学语料</h2>
+<h3 id="回顾-模型从哪里-学-到中医词汇">回顾：模型从哪里"学"到中医词汇？</h3>
+<p>你可能已经知道，语言模型是靠阅读大量文字来学习的。如果一个模型能谈论"气"、"经络"和"证"，那是因为它读过很多包含这些词的中文文本。这些文本合在一起，就叫作<strong>语料</strong>。</p>
+<h3 id="深入一步-语料的三个层次">深入一步：语料的三个层次</h3>
+<p>中医相关的中文语料大致可以分成三类，每一类的写法和用途都不同：</p>
+<p>| 语料类型 | 例子 | 特点 | |---|---|---| | 古典著作 | 《黄帝内经》《伤寒论》 | 文言文，用词简练，一个字常有多种含义 | | 临床记录 | 医案、病历 | 记录症状、"辨证"结论和处方，格式较固定 | | 现代问答 | 健康网站、在线问诊 | 白话文，夹杂现代医学术语，质量参差不齐 |</p>
+<p>同一个词在不同语料里意思可能不一样。比如"气"在古籍里是一个很宽泛的概念，在现代问答里却常被当成"精力"或"消化不适"的说法。中医认为"证"是对一组症状的归纳，比如"脾虚证"；它和西医的"病"不是同一个概念。</p>
+<p>需要说清楚的是：模型读了很多关于经络的文字，只说明它学会了<strong>人们怎样谈论</strong>经络，并不能证明经络作为解剖结构存在。到目前为止，解剖学还没有找到与经络对应的独立结构。</p>
+<h3 id="规律-看来源-再看意思">规律：看来源，再看意思</h3>
+<p>阅读或使用中文医学文本时，可以记住一条简单的规则：<strong>先判断文本来自哪一类语料，再理解其中术语的含义。</strong> 来源决定了用词习惯、可靠程度和适合的用途。</p>
+<h3 id="练习题">练习题</h3>
+<p>下面三段文字分别来自哪一类语料？请说明理由。</p>
+<li>"患者男，45岁，纳差乏力两月，舌淡苔白，辨为脾气虚证。"</li>
+<li>"问：最近总觉得没力气，是不是气虚？"</li>
+<li>"气血冲和，万病不生。"</li>
+<p>提示：注意语言是文言还是白话，以及有没有固定的记录格式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

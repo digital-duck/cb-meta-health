@@ -17,7 +17,7 @@ npm run dev                 # Vite on :5174 (separate terminal)
 
 ## 元健康 Meta-Health: generate all chapters (overnight run)
 
-Nine chapters, `meta_health_ch01` … `ch09`, are listed in `scripts/domains-meta-health.txt`.
+Eleven chapters, `meta_health_ch01` … `ch11`, are listed in `scripts/domains-meta-health.txt`.
 Each chapter has exactly one application node (its capstone), so `batch_gen_domains.py`
 generates one full book per chapter:
 
@@ -32,6 +32,8 @@ generates one full book per chapter:
 | ch07 Stress & emotion | `stress_resilience_routine` | 24 |
 | ch08 Rhythms | `personal_daily_rhythm_schedule` | 18 |
 | ch09 内调一元论 | `daily_meta_health_protocol` | 19 |
+| ch10 形神合一 Mind, spirit, body | `daily_mind_body_practice` | 17 |
+| ch11 Health AI 健康 AI | `health_ai_learning_workflow` | 17 |
 
 ### 1. Smoke test (one chapter, about 10 min)
 
@@ -83,6 +85,46 @@ cat scripts/batch_gen_domains_progress.json
 
 Anything marked `error: …` in the progress file can be re-run. The next run retries it,
 because only `done` entries are skipped.
+
+### Ch10 (形神合一 mind, spirit, body) with Claude Opus, EN + ZH
+
+`meta_health_ch10` (capstone `daily_mind_body_practice`, 17 nodes) is listed in
+`scripts/domains-meta-health.txt`. Core EN + ZH books were generated with Opus (2026-11-28) and are
+registered in `catalog.json`. This is how to regenerate them; it generates only ch10 with `claude_cli:claude-opus-5-5`, at `core` level, for English and then Chinese:
+
+```bash
+conda activate spl123
+cd ~/projects/digital-duck/cb-meta-health
+mkdir -p logs
+
+export SPL_WHILE_MAX_ITER=60 SPL_MAX_LLM_CALLS=120 SPL_MAX_TOTAL_TOKENS=600000
+
+# mental health
+for lang in en zh; do
+  python scripts/batch_generate.py --domain meta_health_ch10 \
+      --llm claude_cli:claude-opus-5-5 --level core --language $lang --n-targets 1 \
+      2>&1 | tee logs/meta_health_ch10_${lang}.log
+done
+```
+
+### Ch11 Health AI resources
+
+```bash
+# health AI
+for lang in en zh; do
+  python scripts/batch_generate.py --domain meta_health_ch11 \
+      --llm claude_cli:claude-opus-5-5 --level core --language $lang --n-targets 1 \
+      2>&1 | tee logs/meta_health_ch11_${lang}.log
+done
+
+```
+
+- Add `--dry-run` first to see the planned jobs without calling the LLM.
+- Output: `public/domains/meta_health_ch10/output/core.{en,zh}/opus/html/book_daily_mind_body_practice[_zh].html`
+  (`opus` is the model folder name for `claude_cli:claude-opus-5-5`). `catalog.json` is updated
+  automatically, so `has_book` flips to `true`.
+- `--n-targets 1` is enough: ch10 has a single application node, its capstone.
+- Opus output is cached separately from the Sonnet books of ch01–ch09 (the cache key includes the LLM).
 
 ### Fixes made to `batch_gen_domains.py` for this run (2026-09-23)
 

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康 AI 学习工作流 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="健康-ai-学习工作流">健康 AI 学习工作流</h2>
+<p><strong>先回顾一下</strong></p>
+<p>你已经知道，AI 可以帮你学习健康知识。但它也会出错，有时还会一本正经地编造答案。所以单靠“问一句、信一句”是不够的，你需要一套固定的步骤，也就是一个<strong>工作流</strong>。</p>
+<p><strong>工作流的结构</strong></p>
+<p>一个可靠的健康 AI 学习工作流大致分为六步：</p>
+<p>| 步骤 | 做什么 | 为什么 | |---|---|---| | 1. 选模型 | 选许可证清楚的模型：开放的通用模型，或 MedGemma 这类医学模型；学中医术语时可选中文模型 | 知道自己能合法地用它做什么 | | 2. 选运行方式 | 涉及个人健康信息时，在自己电脑上本地运行 | 数据不离开你的设备 | | 3. 要求引用 | 让 AI 给出出处，例如教科书章节或权威指南 | 没有出处的说法无法核实 | | 4. 交叉核对 | 有生理模拟器或教科书时，拿来对照 | 发现 AI 的错误 | | 5. 做记录 | 写下问题、答案、来源和核对结果 | 方便复习，也能追溯错误 | | 6. 留给专业人士 | 诊断、用药、治疗由医生决定 | AI 不能替代临床判断 |</p>
+<p><strong>一条简单的规律</strong></p>
+<p><strong>AI 负责解释，来源负责证明，医生负责决定。</strong> 这三者的角色不能互换。比如，AI 说“成年人静息心率一般在每分钟 60–100 次”，你应该到生理学教科书里核对这个数字，而不是直接接受。学中医概念时也一样：先弄清“中医认为……”说的是什么，再查查这个说法有没有科学证据支持，把这两件事分开记录。</p>
+<p><strong>练习题</strong></p>
+<p>小明用 AI 查询“运动后血糖会怎样变化”。AI 回答得很流畅，但没有给出任何来源。</p>
+<li>按照工作流，小明下一步应该做什么？</li>
+<li>如果小明想把自己的血糖记录也发给 AI 分析，他应该选择哪种运行方式？为什么？</li>
+<li>AI 最后建议他“调整降糖药剂量”。这一步应该交给谁？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
