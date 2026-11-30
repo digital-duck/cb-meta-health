@@ -37,8 +37,10 @@ Usage examples:
     # Skip specific targets
     python scripts/batch_generate.py --exclude arima,hipaa
 
+    # Defaults: --domain all --level college --language en
+    #           --llm claude_cli:claude-sonnet-5-5 --n-targets 2
     # Override level (single or comma-separated for multi-level runs)
-    python scripts/batch_generate.py --level college --llm claude_cli:claude-opus-4-8
+    python scripts/batch_generate.py --level college --llm claude_cli:claude-opus-5-5
     python scripts/batch_generate.py --level intro,core,college,research
 
     # Language accepts ISO codes or friendly names (case-insensitive)
@@ -89,11 +91,6 @@ _LANG_MAP: dict[str, str] = {
     "russian":    "ru",
     "arabic":     "ar",
     "hindi":      "hi",
-    # Common non-ISO codes — `jp` once produced a whole college.jp/ tree that
-    # the app (which asks for `ja`) could never find.
-    "jp":         "ja",
-    "cn":         "zh",
-    "kr":         "ko",
 }
 
 
@@ -116,9 +113,9 @@ from level_style import LEVEL_TO_STYLE as _LEVEL_TO_STYLE, resolve_style as _res
 _LLM_TO_MODEL: dict[str, str] = {
     "ollama:gemma3":                    "gemma3",
     "ollama:gemma4":                    "gemma4",
-    "claude_cli:claude-sonnet-5":     "sonnet",
-    "claude_cli:claude-haiku-4-5-20251001": "haiku",
-    "claude_cli:claude-opus-4-8":       "opus",
+    "claude_cli:claude-sonnet-5-5":     "sonnet",
+    "claude_cli:claude-haiku-5-5":      "haiku",
+    "claude_cli:claude-opus-5-5":       "opus",
 }
 
 
@@ -145,67 +142,71 @@ def _get_application_ids(domain_id: str) -> list[str]:
 
 
 def _already_generated(catalog_entry: dict, target: str, model: str, language: str, level: str) -> bool:
+    """True if this exact variant (target + model + language + level) is registered AND its book file is on disk."""
     variant_prefix = f"output/{level}.{language}/"
+    domain_dir = DOMAINS_DIR / catalog_entry["id"]
     return any(
         b["target"] == target and b.get("model") == model and b.get("language", "en") == language
         and b.get("file", "").startswith(variant_prefix)
+        and (domain_dir / b["file"]).is_file()
         for b in catalog_entry.get("books", [])
     )
+
+
+def _book_name(target: str, language: str) -> str:
+    """spl3 names the book file book_<target>.html for English and book_<target>_<lang>.html for any other language."""
+    return f"book_{target}.html" if language == "en" else f"book_{target}_{language}.html"
+
+
+def _book_path(domain_id: str, target: str, level: str, language: str, model: str) -> Path:
+    return DOMAINS_DIR / domain_id / "output" / f"{level}.{language}" / model / "html" / _book_name(target, language)
+
+
+_VARIANT_DIR = re.compile(r"^output/([^/]+\.[^/]+)/")   # output/<level>.<language>/...; legacy paths have no dot there
 
 
 def _mark_generated(domain_id: str, target: str, level: str, language: str, model: str) -> None:
     """Update catalog.json after a successful generation."""
     variant = f"{level}.{language}"
     html_dir = DOMAINS_DIR / domain_id / "output" / variant / model / "html"
-    # spl/tools.py's write_concept_html/build_book_index suffix every filename
-    # with "_{language}" except English — match that convention when
-    # recording book_file below, otherwise it points at a file that was
-    # never written for any non-English generation.
-    suffix = f"_{language}" if language and language != "en" else ""
-    new_concepts = []
-    for p in html_dir.glob("concept_*.html"):
-        stem = p.stem[len("concept_"):]
-        # Strip the same "_{language}" suffix write_concept_html appends to
-        # the filename — otherwise a Chinese "observation" concept gets
-        # named/labeled "observation_zh"/"Observation Zh", a different
-        # identity from the English "observation" entry rather than the
-        # same concept in a different language.
-        name = stem[:-len(suffix)] if suffix and stem.endswith(suffix) else stem
-        new_concepts.append({
-            "name": name,
-            "label": name.replace("_", " ").title(),
+    new_concepts = [
+        {
+            "name": p.stem[len("concept_"):],
+            "label": p.stem[len("concept_"):].replace("_", " ").title(),
             "file": f"output/{variant}/{model}/html/{p.name}",
             "model": model,
-        })
+        }
+        for p in html_dir.glob("concept_*.html")
+    ]
 
     def mutate(catalog: list[dict]) -> None:
         for d in catalog:
             if d["id"] != domain_id:
                 continue
             books: list[dict] = d.setdefault("books", [])
-            book_file = f"output/{variant}/{model}/html/book_{target}{suffix}.html"
-            # Dedupe by the exact output file path (which already encodes
-            # level/language/model) rather than the (target, model, language)
-            # triple — that triple collided across levels: generating the
-            # same target/model/language at a level different from an
-            # earlier run matched the earlier run's entry and silently
-            # skipped recording the new file at all.
-            if not any(b.get("file") == book_file for b in books):
+            book_file = f"output/{variant}/{model}/html/{_book_name(target, language)}"
+            # One row per target + model + language + LEVEL (the variant in the file path). Matching without the
+            # level made a college.zh run look already registered when intro.zh had the same target.
+            row = next((
+                b for b in books
+                if b["target"] == target and b.get("model") == model
+                and b.get("language", "en") == language
+                and b.get("file", "").startswith(f"output/{variant}/")
+            ), None)
+            if row is None:
                 books.append({"target": target, "file": book_file, "model": model, "language": language})
+            else:
+                row["file"] = book_file  # repair a row an older script version registered under the wrong (unsuffixed) name
             d["has_book"] = True
-            # Preserve every entry except the ones this exact directory glob
-            # just superseded (same level/language/model). Filtering by
-            # (model, language) alone — the old behavior — wiped out a
-            # *different* level's already-generated concepts sharing the
-            # same model/language: e.g. generating "research" level for
-            # model=sonnet silently deleted the "college" level sonnet
-            # entries an earlier run had recorded, even though those files
-            # were untouched on disk.
-            variant_dir_prefix = f"output/{variant}/{model}/html/"
-            other = [
-                c for c in d.get("generated_concepts", [])
-                if not c.get("file", "").startswith(variant_dir_prefix)
-            ]
+            # Preserve entries from other models/languages, and from other levels of this model+language;
+            # replace this variant's own entries (and legacy ones with no level in their path).
+            def _keep(c: dict) -> bool:
+                if c.get("model") != model or c.get("language", "en") != language:
+                    return True
+                m = _VARIANT_DIR.match(c.get("file", ""))
+                return bool(m) and m.group(1) != variant
+
+            other = [c for c in d.get("generated_concepts", []) if _keep(c)]
             for c in new_concepts:
                 c["language"] = language
             d["generated_concepts"] = sorted(other + new_concepts, key=lambda c: c["label"])
@@ -215,26 +216,21 @@ def _mark_generated(domain_id: str, target: str, level: str, language: str, mode
 
 
 # Substrings (checked lowercase) that indicate the LLM backend has hit a
-# session/rate limit rather than a genuine workflow or code error.
-#
-# This scans *every* line of the subprocess's live output — which includes
-# the LLM's own generated section text (echoed to the console as it
-# streams), not just log/error lines — so generic phrases are dangerous:
-# a generated section on ecology, economics, or biochemistry can
-# legitimately say "fishing quotas" or discuss a reaction's "rate limiting
-# step" and false-trigger an abort mid-batch (confirmed in practice: a
-# Biology chapter's "Ecosystem" section describing fishery management
-# quotas killed a 173-job batch after 1 real success, with the earlier,
-# broader marker list here).
-#
-# These two are instead exactly what SPL.py's claude_cli adapter always
-# wraps a real limit as before it can reach this output — see
-# `raise ModelOverloaded(f"Claude CLI limit reached: {error_detail}")` in
-# spl/adapters/claude_cli.py — and build_concept_book.spl has no
-# `EXCEPTION WHEN ModelOverloaded` clause, so a real hit always propagates
-# as an uncaught exception containing both strings verbatim. Neither has
-# any plausible reason to appear in generated academic prose.
-_SESSION_LIMIT_MARKERS = ("modeloverloaded", "claude cli limit reached")
+# session/rate/quota limit rather than a genuine workflow or code error.
+# Mirrors the detection in SPL.py's spl/adapters/claude_cli.py so a limit hit
+# here is recognized the same way it is inside the adapter — but here we act
+# on it *before* spl3 finishes printing the resulting uncaught-exception
+# traceback (ModelOverloaded propagates out of `spl3 run` unhandled when the
+# .spl workflow has no EXCEPTION WHEN ModelOverloaded clause), since every
+# remaining job in the batch would hit the same limit and print the same
+# traceback again.
+_SESSION_LIMIT_MARKERS = ("session limit", "rate limit", "quota", "usage limit", "modeloverloaded")
+
+
+# Distinct exit status (EX_TEMPFAIL) so wrapper scripts such as
+# concept-book/scripts/run_all_cb_books.sh can tell "LLM limit hit, stop
+# everything" apart from an ordinary failure (exit 1).
+EXIT_SESSION_LIMIT = 75
 
 
 class SessionLimitHit(Exception):
@@ -301,9 +297,16 @@ def _run_spl3(
     )
     assert proc.stdout is not None
     try:
+        # Once spl3 prints its "Status:" line the workflow has finished and
+        # everything after it is the generated book text echoed to stdout,
+        # which can legitimately contain words like "quota" or "rate
+        # limiting" — scanning it caused false aborts on successful runs.
+        scanning = True
         for line in proc.stdout:
+            if scanning and line.startswith("Status:"):
+                scanning = False
             low = line.lower()
-            if any(marker in low for marker in _SESSION_LIMIT_MARKERS):
+            if scanning and any(marker in low for marker in _SESSION_LIMIT_MARKERS):
                 proc.terminate()
                 try:
                     proc.wait(timeout=5)
@@ -360,6 +363,16 @@ def _expand_domain_spec(spec: str) -> list[str]:
     return ids
 
 
+def _resolve_domains(raw_values: tuple) -> tuple:
+    """Expand --domain values; an empty tuple means "all domains"."""
+    ids = tuple(dict.fromkeys(
+        expanded for raw in raw_values for expanded in _expand_domain_spec(raw)
+    ))
+    if any(i.lower() == "all" for i in ids):
+        return ()
+    return ids
+
+
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
@@ -374,25 +387,25 @@ def cli() -> None:
 
 @cli.command("generate", context_settings=CONTEXT_SETTINGS)
 @click.option(
-    "--domain", "domains", multiple=True,
+    "--domain", "domains", multiple=True, default=("all",),
     help="Domain ID to generate (repeatable). Each value may also be a "
          "comma-separated list, and/or a range of two same-prefix "
          "zero-padded ids joined by '-' (e.g. "
          "'chemistry_ch05-chemistry_ch10,chemistry_ch21'). "
-         "Default: all domains in catalog.",
+         "Use 'all' for every domain in the catalog. Default: all.",
 )
 @click.option(
-    "--n-targets", default=None, type=int,
-    help="Cap the number of applications generated per domain (default: all of them).",
+    "--n-targets", default=2, type=int,
+    help="Cap the number of applications generated per domain (default: 2).",
 )
 @click.option(
-    "--level", default=None,
+    "--level", default="college", show_default=True,
     help="Comma-separated content level(s) to generate (intro/core/college/research). "
-         "Default: each domain's default_level. Multiple levels run all combinations.",
+         "Multiple levels run all combinations.",
 )
 @click.option("--language", default="en", show_default=True, help="Output language code.")
 @click.option(
-    "--llm", default="claude_cli:claude-sonnet-5", show_default=True,
+    "--llm", default="claude_cli:claude-sonnet-5-5", show_default=True,
     envvar="CB_LLM", help="LLM backend string passed to spl3.",
 )
 @click.option(
@@ -434,9 +447,7 @@ def generate(
     stop_on_error: bool,
 ) -> None:
     """Batch pre-generate concept books for multiple domains."""
-    domains = tuple(dict.fromkeys(
-        expanded for raw in domains for expanded in _expand_domain_spec(raw)
-    ))
+    domains = _resolve_domains(domains)
     if spl_dir is None:
         spl_dir = Path.home() / "projects" / "digital-duck" / "SPL.py"
 
@@ -515,7 +526,11 @@ def generate(
                 f"{remaining} not attempted.",
                 err=True,
             )
-            sys.exit(1)
+            sys.exit(EXIT_SESSION_LIMIT)
+
+        if ok and not _book_path(did, target, eff_level, language, model).is_file():
+            click.echo(f"[warn] {did}/{target}: spl3 exited 0 but wrote no {_book_name(target, language)} — not registered", err=True)
+            ok = False
 
         if ok:
             _mark_generated(did, target, eff_level, language, model)
@@ -535,7 +550,7 @@ def generate(
 
 @cli.command("status", context_settings=CONTEXT_SETTINGS)
 @click.option(
-    "--domain", "domains", multiple=True,
+    "--domain", "domains", multiple=True, default=("all",),
     help="Restrict to these domain ids (same comma-list/range syntax as "
          "'generate --domain'). Default: all domains in catalog.json.",
 )
@@ -545,9 +560,7 @@ def generate(
 )
 def status(domains: tuple, verbose: bool) -> None:
     """Show, per domain, how many application targets have been generated."""
-    domains = tuple(dict.fromkeys(
-        expanded for raw in domains for expanded in _expand_domain_spec(raw)
-    ))
+    domains = _resolve_domains(domains)
     catalog = _load_catalog()
     domain_map = {d["id"]: d for d in catalog}
     if domains:

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Adaptation | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="domain-adaptation">Domain Adaptation</h2>
+<p><strong>Recap.</strong> A general large language model (LLM) has read a huge mix of text, including news, novels and websites, so it knows a little about everything. Domain adaptation is like sending a well-read generalist to medical school. You keep what it already knows and give it extra, focused training on medical text.</p>
+<p><strong>How it works.</strong> There are two main stages, and each uses a different kind of data:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Stage</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Training data</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What the model gains</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Continued pretraining</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Large amounts of raw medical text: journal articles, textbooks, and clinical notes with patient details removed</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Words like "tachycardia" or "HbA1c" and the way clinicians write</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Fine-tuning</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Smaller sets of question–answer pairs written or checked by experts</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">The ability to answer medical questions clearly and helpfully</td>
+    </tr>
+  </tbody>
+</table>
+<p>In continued pretraining, the model does the same job it did at the start: it predicts the next word. For a passage of words $x_1, x_2, \dots, x_T$, its training loss is</p>
+$$
+\mathcal{L} = -\sum_{t=1}^{T} \log p(x_t \mid x_1, \dots, x_{t-1})
+$$
+<p>When this loss goes down, the model is less "surprised" by medical writing.</p>
+<p><strong>The pattern.</strong> Start general, then go narrow. Broad knowledge comes first, medical text second and task examples last. Each stage usually uses much less data than the one before it. There is one risk. If you train too long on narrow text, the model can lose some of its general skills, which is called <em>catastrophic forgetting</em>. To prevent this, teams often mix some general text back in. Also, a better score on medical tests does not turn a model into a doctor. Qualified people still need to check its answers.</p>
+<p><strong>Practice problem.</strong> A general model was pretrained on 2 trillion tokens. A team continues pretraining it on 50 billion tokens of medical text. Then they fine-tune it on 20,000 question–answer pairs that doctors have reviewed.</p>
+<p>(a) The medical text is what percentage of the original pretraining amount?</p>
+<p>(b) Which stage helps most with learning the word "bradycardia"? Which stage helps most with answering "What does a low resting heart rate mean?" Explain your reasoning.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

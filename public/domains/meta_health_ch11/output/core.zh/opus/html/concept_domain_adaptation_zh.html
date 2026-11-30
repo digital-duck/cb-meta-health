@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>领域适配 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="领域适配">领域适配</h2>
+<p><strong>先回顾一下：</strong>一个通用的大语言模型读过海量网页、书籍和新闻，什么都懂一点。可是一碰到"心房颤动""糖化血红蛋白""肌酐清除率"这类词，它就可能答得含糊。领域适配的做法是让这个"通才"再进修医学，变成更懂临床的助手。</p>
+<p><strong>它的结构：两条主要路线</strong></p>
+<li><strong>继续预训练</strong>：让模型接着读大量没有标注的医学文本，比如教科书、医学论文摘要和去除隐私信息的病历。任务和原来一样，都是预测下一个词。模型因此熟悉了医学的词汇和写作习惯。</li>
+<li><strong>微调</strong>：用"问题＋标准答案"成对的数据（例如医学考试题和解析）训练模型，教它按照医生的方式回答问题。</li>
+<p>两条路线常常先后使用：先读医学文本打基础，再用问答数据练习回答。</p>
+<p><strong>一个真实的规则</strong></p>
+<p>两条路线优化的都是"下一个词预测"的损失，也就是交叉熵：</p>
+$$
+L = -\frac{1}{N}\sum_{t=1}^{N}\log p\left(w_t \mid w_{<t}\right)
+$$
+<p>意思是：模型给正确的下一个词 $w_t$ 分配的概率越高，损失 $L$ 越小。领域适配不改这个公式，换的只是喂给模型的数据。还有一条实用经验：训练时要混入一部分通用文本，否则模型可能出现"灾难性遗忘"，学会了医学，却把常识和日常语言能力丢了。</p>
+<p>另外要记住，适配后的模型依然会出错，不能代替医生的诊断。</p>
+<p><strong>练习题</strong></p>
+<p>某团队准备了 80 亿个词元（token）的训练数据，其中 25% 是通用文本，其余是医学文本。</p>
+<p>(a) 医学文本有多少个词元？ (b) 如果训练速度是每小时 4 亿个词元，跑完全部数据要多少小时？ (c) 他们后来又拿到 2000 道带解析的医学考试题，应该用哪条路线来使用这些数据？为什么？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

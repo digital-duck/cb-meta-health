@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Benchmarks | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="medical-benchmarks">Medical Benchmarks</h2>
+<p>You already know that an AI model can answer medical questions. How do we decide whether one model does it better than another? Researchers use <strong>medical benchmarks</strong>: fixed sets of exam-style questions that every model answers under the same conditions, so the scores can be compared fairly.</p>
+<p><strong>How a benchmark is built.</strong> Each benchmark is a collection of questions with known correct answers. Two common examples:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Benchmark</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Question style</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Answer format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">MedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Questions modeled on medical licensing exams (such as the US exam doctors take)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Multiple choice (4–5 options)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMedQA</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">A short summary of a research paper plus a question about it</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes / No / Maybe</td>
+    </tr>
+  </tbody>
+</table>
+<p>MedQA mostly tests whether a model can <strong>recall</strong> medical facts and <strong>reason</strong> through a patient case written as text. PubMedQA tests whether it can read research findings and draw the right conclusion.</p>
+<p><strong>The scoring rule.</strong> Most of these benchmarks report <strong>accuracy</strong>:</p>
+$$
+\text{Accuracy} = \frac{\text{number of correct answers}}{\text{total number of questions}} \times 100\%
+$$
+<p><strong>What the score does not tell you.</strong> A high score means the model is good at answering <em>written test questions</em>. Real patient care is different. Patients describe symptoms vaguely, information is often missing, and a wrong answer can hurt someone. A benchmark doesn't check whether a model admits when it's unsure, notices a dangerous drug combination, or knows when to say "see a doctor now." That's why researchers say benchmarks measure <strong>knowledge and reasoning on questions, not safety in real care</strong>. Passing an exam is one step toward being trusted, for people and for AI, and it is never the only step.</p>
+<p><strong>Practice problem.</strong> Model A answers 820 of 1,000 MedQA questions correctly. Model B answers 410 of 500 correctly.</p>
+<li>Calculate each model's accuracy.</li>
+<li>Which model scored higher?</li>
+<li>Name one thing a real patient might need that this score cannot show you.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

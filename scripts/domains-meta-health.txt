@@ -8,3 +8,5 @@ meta_health_ch06   # food: 四气五味
 meta_health_ch07   # stress & emotion
 meta_health_ch08   # rhythms
 meta_health_ch09   # 内调一元论 synthesis
+meta_health_ch10   # 形神合一 mind, spirit, body
+meta_health_ch11   # 健康 AI open models & resources

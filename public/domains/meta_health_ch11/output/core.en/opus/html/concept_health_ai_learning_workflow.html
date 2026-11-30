@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Health-AI Learning Workflow | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="the-health-ai-learning-workflow">The Health-AI Learning Workflow</h2>
+<p>You already know that an AI chatbot can explain health topics quickly, and that it can also be confidently wrong. A <strong>workflow</strong> fixes that problem. It is a set of habits that turns a chatbot from something you just believe into a study partner you check.</p>
+<p><strong>The structure: six steps, each with a job</strong></p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What you do</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1. Choose</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Pick a model whose license you have read: an open general model, a medical one like MedGemma, or a Chinese-language model for TCM terms</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">You know what the model is allowed to be used for and what it was trained to handle</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2. Protect</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Run the model locally if your question involves personal health data</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Your data stays on your own computer</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3. Ground</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Ask for answers with cited sources, then open those sources yourself</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">AI models sometimes invent references</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4. Cross-check</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Compare the answer with a textbook or a simulator, such as a heart-rate or glucose model</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">A second, independent source catches errors</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5. Record</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Write down what you learned and where you checked it</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">You can trace and correct the claim later</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6. Defer</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Leave diagnosis and treatment to qualified professionals</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Learning about health is not the same as practicing medicine</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>The pattern in words:</strong> <em>trust grows only with checking.</em> An answer you haven't verified is a lead to follow up, not a fact. Step 4 matters most when the topic has real numbers you can test. Steps 3 and 5 matter most for qualitative ideas. For example, in TCM, qi is described in traditional texts, not measured, so your notes should say which text the idea comes from.</p>
+<p><strong>Practice problem</strong></p>
+<p>An AI tells you: "Cardiac output equals heart rate times stroke volume, so a resting heart rate of 70 beats/min with a stroke volume of 70 mL gives about 4.9 L/min."</p>
+<li>Use the formula $CO = HR \times SV$ to check the arithmetic yourself.</li>
+<li>Name one textbook or source you could use for the cross-check in step 4.</li>
+<li>Which step of the workflow applies if a friend asks whether their own heart rate is "dangerous"?</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

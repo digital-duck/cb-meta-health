@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Architecture | Meta Health Ch10</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sleep-architecture">Sleep Architecture</h2>
+<p>You already know sleep isn't one long, flat blackout. Over the night your brain moves through different stages in a repeating pattern, and that pattern is called <strong>sleep architecture</strong>.</p>
+<p><strong>The stages.</strong> Sleep scientists divide sleep into non-REM and REM sleep:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Stage</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">What's happening</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">N1 (light)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Drifting off; easy to wake</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">N2 (light)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Heart rate and body temperature drop; about half of the night is spent here</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">N3 (deep)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Slow brain waves; the body does physical repair and growth hormone is released</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">REM</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Brain is very active, vivid dreams, muscles are temporarily relaxed; important for memory and emotion</td>
+    </tr>
+  </tbody>
+</table>
+<p>You pass through N1 → N2 → N3 → N2 → REM in one <strong>cycle</strong> that lasts about 90 minutes, and you repeat that cycle 4–6 times a night. The cycles change as the night goes on. Most deep sleep comes in the first few cycles, and REM periods get longer toward morning. That's why cutting sleep short mostly costs you REM.</p>
+<p><strong>The clock behind it.</strong> Your <strong>circadian rhythm</strong> is an internal clock that runs on roughly 24 hours. It's set mainly by light, and in the evening it signals melatonin to rise so you feel sleepy. In teenagers this clock naturally shifts later, which is why falling asleep early can feel hard.</p>
+<p><strong>Sleep and mood.</strong> Poor sleep makes you more irritable and makes stress harder to handle. Stress and low mood also make it harder to fall asleep, so each one can make the other worse.</p>
+<p><strong>Two useful measures:</strong></p>
+$$
+\text{Number of cycles} \approx \frac{\text{total sleep time}}{90\ \text{min}}
+\qquad
+\text{Sleep efficiency} = \frac{\text{time asleep}}{\text{time in bed}} \times 100\%
+$$
+<p>A sleep efficiency of 85% or higher is generally considered healthy.</p>
+<p><strong>Practice problem:</strong> Maya gets into bed at 10:30 pm, takes 15 minutes to fall asleep, and wakes at 6:45 am. (a) How many minutes was she asleep? (b) What is her sleep efficiency? (c) About how many full sleep cycles did she complete?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch10: Mind, Spirit and Body (形神合一) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

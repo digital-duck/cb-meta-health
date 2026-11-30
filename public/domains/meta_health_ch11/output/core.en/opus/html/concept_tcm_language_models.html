@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM Language Models | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tcm-language-models">TCM Language Models</h2>
+<p>You already know that a large language model learns patterns from huge amounts of text and then predicts likely next words. A TCM language model is the same kind of system, but its training text includes Chinese medical writing. That is why it can handle the specialized vocabulary of TCM.</p>
+<p><strong>How these models differ.</strong> They fall into two broad groups:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Type</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Examples</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Where its TCM knowledge comes from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Specialized medical models</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">HuatuoGPT, ShenNong-TCM</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Extra training (fine-tuning) on medical questions and answers, and on TCM material</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">General Chinese models</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Qwen, DeepSeek</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Huge amounts of Chinese text in general, which happens to include many TCM terms and classic texts</td>
+    </tr>
+  </tbody>
+</table>
+<p>Fine-tuning starts with a general model and trains it further on a narrower set of examples. That is how a specialized model gets used to answering in the style of a clinic or a textbook. General models often do just as well with terminology because they have read so much Chinese text. A term like 气虚 (qi deficiency) or the name of an herbal formula is familiar to them.</p>
+<p><strong>What they are good at.</strong> You can use them to explain a term, translate between Chinese and English, summarize a classical passage, or quiz yourself. <strong>What they are not good at:</strong> deciding what someone should take. These models produce fluent text, not verified facts. They can invent herb doses, miss drug interactions, or confidently repeat claims that clinical research hasn't supported. Some herbs are toxic or interact with medicines, so a wrong suggestion can cause real harm.</p>
+<p><strong>A simple rule.</strong> Use a TCM language model as a study partner and drafting tool. Check its claims against a reliable textbook or source. Never treat its output as a prescription. Questions about treatment belong with a licensed clinician.</p>
+<p><strong>Practice problem.</strong> For each task, decide whether it's an appropriate use of a TCM language model, and give a one-sentence reason:</p>
+<li>Asking it to explain what TCM means by "dampness" for your study notes.</li>
+<li>Asking it how many grams of an herb your grandmother should take for her cough.</li>
+<li>Asking it to translate a short passage from a classical TCM text into English, then comparing the result with a published translation.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

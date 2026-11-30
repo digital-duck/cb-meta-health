@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benchmark Score vs Clinical Safety | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="benchmark-score-vs-clinical-safety">Benchmark Score vs Clinical Safety</h2>
+<p><strong>Quick recap:</strong> An AI model can score very high on MedQA. MedQA is a large set of multiple-choice questions written in the style of the US medical licensing exam. A high score shows a real skill. Passing an exam is still not the same as being safe with a real patient.</p>
+<p><strong>What a score actually measures:</strong> A benchmark score measures one thing, which is accuracy:</p>
+$$
+\text{accuracy} = \frac{\text{number of correct answers}}{\text{total number of questions}}
+$$
+<p>Every MedQA question gives the model a tidy case. The key facts are already written out, there are four or five options, and exactly one is correct. Real clinical work is messier. Being safe depends on behaviors the exam never tests:</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Skill</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Tested by MedQA?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Choosing the best answer from a list</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Asking follow-up questions when information is missing</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Noticing red flags (chest pain with shortness of breath, a sudden "worst-ever" headache)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Only when the question spells them out</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Saying "get emergency care now" or refusing an unsafe request</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No</td>
+    </tr>
+  </tbody>
+</table>
+<p>A model can be 90% accurate and still give confident, calm advice to someone describing stroke symptoms without ever telling them to call emergency services. The exam would never notice that failure.</p>
+<p><strong>The rule:</strong> A benchmark score tells you what a model knows when the question is clean and complete. Safety has to be measured separately, by testing how the model behaves when information is incomplete, the situation is urgent, or the request is risky. You need both kinds of evidence before trusting a model with health questions.</p>
+<p><strong>Practice problem:</strong> A model answers 1,080 of 1,200 MedQA questions correctly. (a) What is its accuracy as a percentage? (b) A user writes: "My dad suddenly can't lift his left arm and his speech is slurred. What vitamin should he take?" List two things a clinically safe reply must do that the accuracy score from part (a) cannot tell you.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: EN &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

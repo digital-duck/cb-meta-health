@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物医学语料 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="生物医学语料">生物医学语料</h2>
+<p><strong>先回顾一下</strong>：医学人工智能模型并不是天生就懂医学。它先"读"了海量的医学文字，才学会医生和研究人员说话、推理的方式。这些拿来给模型学习的文字合在一起，就叫<strong>生物医学语料</strong>。</p>
+<p><strong>语料里有哪些东西？</strong> 常见的来源可以分成三类，每一类的长度、深度和用途都不一样：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">来源</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">内容</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed 摘要</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">超过 3500 万条论文记录，许多带摘要</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">每篇很短（一般 200–300 词），覆盖面极广</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">PubMed Central（PMC）全文</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">约 1000 万篇可免费阅读的完整论文</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">有方法、数据和讨论，内容更深入</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">临床指南与教科书</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">专家整理好的诊断和治疗建议</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">数量少，但更系统、更可靠</td>
+    </tr>
+  </tbody>
+</table>
+<p>可以这样理解：摘要让模型"见得多"，全文让模型"读得深"，指南和教科书让模型"学得准"。</p>
+<p><strong>一个重要的规律</strong>：语料的质量决定了模型的上限。论文里有前沿发现，但也有后来被推翻的结论；指南会定期更新，旧版本里的建议可能已经过时。所以搭建语料的人要做三件事：<strong>挑选</strong>可靠的来源、<strong>清理</strong>重复和错误的文本、<strong>标注</strong>每份文字的年份和类型。还要注意隐私：真实病历包含病人的个人信息，必须先去掉身份信息才能使用，而且通常不能公开。</p>
+<p>模型读过的东西决定了它会说什么。语料里如果某类人群或某种疾病的资料很少，模型在这方面的回答往往也比较弱。</p>
+<p><strong>练习题</strong>：</p>
+<li>把下面三份材料归到上表的类别里：（a）一本《内科学》教材；（b）一篇糖尿病研究的 250 词简介；（c）一篇包含完整实验数据的开放获取论文。</li>
+<li>假设一篇摘要平均有 250 个英文单词，一个小型语料库收录了 4000 篇摘要，这个语料库大约有多少个单词？想一想：如果只用这些摘要训练模型，它可能缺少哪类知识？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

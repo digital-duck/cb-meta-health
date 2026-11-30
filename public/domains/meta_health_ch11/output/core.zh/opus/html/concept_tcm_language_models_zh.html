@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医语言模型 | Meta Health Ch11</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="中医语言模型">中医语言模型</h2>
+<p><strong>回顾一下</strong>：语言模型的工作方式是根据读过的大量文字，预测"下一个词最可能是什么"。所以，它读过什么，就决定了它擅长什么。</p>
+<p><strong>模型的结构：两类"读者"</strong></p>
+<p>能处理中医内容的模型大致分两类：</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">例子</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">怎么来的</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">中文医学专用模型</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">HuatuoGPT（华佗GPT）、ShenNong-TCM（神农中医）</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">在通用模型上，再用医学问答、中医典籍等资料做"微调"（额外训练）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">通用中文模型</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Qwen（通义千问）、DeepSeek</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">训练数据里中文很多，自然见过大量中医术语，比如"脾虚""气滞""四气五味"</td>
+    </tr>
+  </tbody>
+</table>
+<p>微调就像让一个已经会读书的学生，再专门读一学期医书：他对术语更熟，但不等于他有了行医经验。</p>
+<p><strong>一条使用规则</strong></p>
+<p>用这些模型时，可以这样分工：</p>
+<li><strong>适合做</strong>：解释术语、整理笔记、比较不同典籍的说法、起草学习提纲。</li>
+<li><strong>不适合做</strong>：开药方、定剂量、替代医生诊断。</li>
+<p>原因有两点。第一，模型可能"一本正经地胡说"，编出看似合理、其实不存在的出处或配方。第二，有些中药本身有毒。比如含马兜铃酸的药材已被证实会造成肾损伤甚至肾衰竭，附子如果炮制或用量不当，可能引起致命的心律失常。模型生成的方子如果不经专业人员核对，可能直接伤人。中医认为某些症状可以用某味药调理，这类说法很多还缺乏严格的临床证据，模型复述得再流畅，也不能当作证明。</p>
+<p>记住一句话：<strong>模型的流畅不等于正确</strong>。每个关键说法都要回到可靠来源去核对。</p>
+<p><strong>小练习</strong></p>
+<p>你用某个模型问"失眠怎么办"，它回答："中医认为这与心肾不交有关，可服用朱砂安神丸，每日两次。"</p>
+<li>这段回答里，哪部分适合作为学习参考？哪部分越过了"不开药方"的界线？</li>
+<li>查一查：朱砂的主要成分是什么？为什么长期服用有风险？（提示：和一种重金属有关。）</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch11: Health AI — Open Models and Resources (健康 AI) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

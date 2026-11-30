@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五神脏 | Meta Health Ch10</title>
+<script>
+MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+         packages: { '[+]': ['mathtools'] } },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="五神脏">五神脏</h2>
+<h3 id="先回顾一下">先回顾一下</h3>
+<p>我们已经知道，中医认为人的身体可以用五行（木、火、土、金、水）来分类和联系。五神脏这个说法把同样的分类用到了“心理”上：每个脏腑都“藏”着一种心神活动。</p>
+<h3 id="结构-五个-神-各管什么">结构：五个“神”各管什么</h3>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">脏</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">五行</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">所藏之神</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">大致指心理的哪一面</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">相关情绪</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">心</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">火</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">神</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">整体的清醒和觉知，统领其余四者</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">喜</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">肝</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">木</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">魂</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">想象、愿景、计划，和梦有关</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">怒</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">肺</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">金</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">魄</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">本能和身体感觉，比如疼痛、冷热</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">悲（忧）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">脾</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">土</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">意</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">思考、专注、琢磨问题</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">思</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">肾</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">水</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">志</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">意志、坚持和记忆</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">恐</td>
+    </tr>
+  </tbody>
+</table>
+<p>中医认为“心藏神”最重要，心神就像总指挥，其余四神各管一摊。需要说明：这是古代描述心理的一套分类方法，并不是解剖学事实。现代神经科学已经证实，思考、记忆、情绪都由大脑产生，不是由肝、肺这些器官产生的。</p>
+<h3 id="规律-失衡时的典型表现">规律：失衡时的典型表现</h3>
+<p>用文字记住这条规律就行：<strong>某一面用得太过或受扰，中医就把相应的表现归到那一脏上。</strong> 例如：</p>
+<li>思虑过度：中医说“思伤脾”，表现为没胃口、注意力涣散；</li>
+<li>常常惊恐：归为“恐伤肾”，表现为意志不坚、健忘；</li>
+<li>心神不安：多见心慌、失眠；</li>
+<li>魂不安：多梦、睡不踏实；</li>
+<li>长期悲伤：归为“悲伤肺”，常伴有气短、没力气。</li>
+<p>这套对应关系是一种描述和归类的语言，不能当作诊断依据。持续失眠或情绪低落应该去看医生。</p>
+<h3 id="练习题">练习题</h3>
+<p>小林准备期末考试，每天反复担心考不好，吃饭没胃口，书看了半天也记不住。</p>
+<li>按照五神脏的说法，他“反复担心”主要对应哪一种神、哪一个脏？</li>
+<li>他“记不住”又会被归到哪一种神上？</li>
+<li>用一句话说明，现代科学会把这些表现归到身体的哪个器官？</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Ch10: Mind, Spirit and Body (形神合一) (Level: Core &middot; Language: ZH &middot; Model: opus)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
