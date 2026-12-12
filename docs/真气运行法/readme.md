@@ -15,4 +15,6 @@ https://www.google.com/search?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIKCAEQABiABBiiBDIKCA
 
 # 任督二脉
 
-https://baike.baidu.com/item/%E4%BB%BB%E7%9D%A3%E4%BA%8C%E8%84%89/798007
+- https://baike.baidu.com/item/%E4%BB%BB%E7%9D%A3%E4%BA%8C%E8%84%89/798007
+
+- https://ahaina.wordpress.com/2013/01/02/meditation-%E6%89%93%E5%9D%90%E5%BC%80%E4%BB%BB%E7%9D%A3%E4%BA%8C%E8%84%89%E7%9A%84%E5%8E%9F%E7%90%86-%EF%BC%88%E8%BD%AC%E8%BD%BD%EF%BC%89/
