@@ -1,0 +1,181 @@
+domain: meta_health_ch10
+primitives:
+  spirit_shen:
+    defines: >-
+      Spirit (神): the TCM term for consciousness, mental activity and vitality as it shows in the eyes,
+      face and behavior.
+    labels:
+      en: Spirit (Shen, 神)
+      zh: 神
+    tier: 0
+  heart_governs_spirit:
+    defines: >-
+      The heart governs the spirit (心主神明): in TCM the 'heart' is a functional system that houses
+      consciousness, thinking and sleep, not just the blood pump.
+    labels:
+      en: The Heart Governs the Spirit (心主神明)
+      zh: 心主神明
+    tier: 0
+  brain_extraordinary_organs:
+    defines: >-
+      The brain (脑) in TCM: classed with marrow, bones, vessels, gallbladder and uterus as one of the
+      'extraordinary organs' (奇恒之腑) and called the sea of marrow (髓海); some later authors called it
+      the residence of the primal spirit (元神之府), but the core theory kept mind with the heart.
+    labels:
+      en: The Brain and the Extraordinary Organs (奇恒之腑)
+      zh: 脑与奇恒之腑
+    tier: 0
+  five_spirits_shen_hun_po_yi_zhi:
+    defines: >-
+      The five spirits (五神): shen (神, heart), hun (魂, liver), po (魄, lung), yi (意, spleen) and zhi
+      (志, kidney) — mental functions assigned to the five zang organs.
+    labels:
+      en: The Five Spirits (五神)
+      zh: 五神（神魂魄意志）
+    tier: 0
+  sleep_architecture:
+    defines: >-
+      Sleep architecture: the nightly cycling through light, deep and REM sleep, and the circadian timing
+      that governs it; poor sleep and poor mood feed each other.
+    labels:
+      en: Sleep Architecture
+      zh: 睡眠结构
+    tier: 0
+  interoception:
+    defines: >-
+      Interoception: the brain's sensing and interpretation of signals from inside the body — heartbeat,
+      breath, gut, muscle tension — which shapes how emotion is felt.
+    labels:
+      en: Interoception
+      zh: 内感受
+    tier: 0
+  mindfulness_meditation:
+    defines: >-
+      Mindfulness and meditation: training sustained, non-judging attention; trials show modest benefits
+      for stress, anxiety, low mood and sleep, with effects similar to other active treatments.
+    labels:
+      en: Mindfulness and Meditation
+      zh: 正念与冥想
+    tier: 0
+  common_mental_disorders:
+    defines: >-
+      Common mental disorders: depression and anxiety are medical conditions with recognizable warning
+      signs (persistent low mood, loss of interest, sleep or appetite change, hopelessness) that respond
+      to professional treatment.
+    labels:
+      en: Depression and Anxiety Basics
+      zh: 抑郁与焦虑基础
+    tier: 0
+concepts:
+  form_spirit_unity:
+    defines: >-
+      Form-spirit unity (形神合一): body (形) and spirit (神) are one system — the body is the house of
+      the spirit, and the state of the spirit shows in and acts on the body; neither is treated alone.
+    labels:
+      en: Form and Spirit as One (形神合一)
+      zh: 形神合一
+    composed_of:
+    - spirit_shen
+    - heart_governs_spirit
+    tier: 1
+  heart_and_brain_two_models:
+    defines: >-
+      Two models of mind: TCM places mental life in the heart-centred functional system, modern
+      neuroscience in the brain; the useful reading treats TCM 'heart' as a function map (mind, sleep,
+      emotion, circulation), not a competing anatomy.
+    labels:
+      en: Heart and Brain — Two Models of Mind
+      zh: 心与脑：两种心智模型
+    composed_of:
+    - heart_governs_spirit
+    - brain_extraordinary_organs
+    tier: 1
+  five_spirits_and_organs:
+    defines: >-
+      Five spirits and five organs (五神脏): shen–heart, hun–liver, po–lung, yi–spleen, zhi–kidney; a
+      Five-Phase way of describing different faces of mind — vision and planning, instinct, thought,
+      will — and where each tends to go out of balance.
+    labels:
+      en: Five Spirits and Five Organs (五神脏)
+      zh: 五神脏
+    composed_of:
+    - five_spirits_shen_hun_po_yi_zhi
+    - form_spirit_unity
+    tier: 2
+  heart_kidney_and_sleep:
+    defines: >-
+      Heart-kidney disharmony and sleep (心肾不交与失眠): when heart fire does not settle with kidney
+      water, the spirit does not rest — a TCM framing of insomnia, read next to modern sleep science.
+    labels:
+      en: Heart–Kidney Disharmony and Sleep
+      zh: 心肾不交与失眠
+    composed_of:
+    - heart_governs_spirit
+    - sleep_architecture
+    tier: 1
+  body_to_mind_pathways:
+    defines: >-
+      Body-to-mind pathways: posture, breath, movement and heartbeat feed signals back to the brain
+      (interoception), so working on the body is a real route to settling the mind — the modern
+      counterpart of 形神合一.
+    labels:
+      en: Body-to-Mind Pathways
+      zh: 由身及心的通路
+    composed_of:
+    - interoception
+    - form_spirit_unity
+    tier: 2
+  moving_meditation_baduanjin:
+    defines: >-
+      Baduanjin as moving meditation (动中求静): slow, coordinated movement with attention on breath and
+      body, combining exercise with the attention training of meditation.
+    labels:
+      en: Baduanjin as Moving Meditation
+      zh: 八段锦：动中求静
+    composed_of:
+    - mindfulness_meditation
+    - body_to_mind_pathways
+    tier: 3
+  depression_in_tcm_and_biomedicine:
+    defines: >-
+      Reading low mood two ways: TCM describes stagnation patterns (郁证, liver-qi stagnation, heart-
+      spleen deficiency), biomedicine describes depression and anxiety disorders; the two vocabularies
+      help organize lifestyle care, but neither replaces assessment of a real disorder.
+    labels:
+      en: Low Mood in TCM and Biomedicine (郁证)
+      zh: 郁证与抑郁症：两种语言
+    composed_of:
+    - common_mental_disorders
+    - five_spirits_and_organs
+    tier: 3
+  when_to_seek_professional_help:
+    defines: >-
+      When to seek professional help: persistent symptoms beyond two weeks, impaired work or relationships,
+      thoughts of self-harm or hopelessness — practices like Baduanjin support care, they do not replace
+      it; in an emergency, contact local crisis services.
+    labels:
+      en: When to Seek Professional Help
+      zh: 何时寻求专业帮助
+    composed_of:
+    - common_mental_disorders
+    - mindfulness_meditation
+    tier: 2
+applications:
+  daily_mind_body_practice:
+    defines: >-
+      A daily mind-body practice (日常养神方案): wind-down and sleep habits, a Baduanjin session treated as
+      moving meditation, seated meditation (静坐) as often as suits you — even a few times a week
+      helps — a few minutes of breath or body awareness, a simple mood check-in, and clear
+      thresholds for seeking professional help — personalized and observed over time.
+    labels:
+      en: The Daily Mind–Body Practice (养神)
+      zh: 日常养神方案
+    needs:
+    - heart_kidney_and_sleep
+    - moving_meditation_baduanjin
+    - mindfulness_meditation
+    - five_spirits_and_organs
+    - heart_and_brain_two_models
+    - depression_in_tcm_and_biomedicine
+    - when_to_seek_professional_help
+    tier: 4
