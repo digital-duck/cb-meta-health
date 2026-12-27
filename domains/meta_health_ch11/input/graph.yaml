@@ -1,0 +1,180 @@
+domain: meta_health_ch11
+primitives:
+  llm_basics:
+    defines: >-
+      Large language models (LLMs): neural networks trained to predict the next token of text; they
+      are fluent and broadly knowledgeable but are not databases and do not 'know' what is true.
+    labels:
+      en: Large Language Model Basics
+      zh: 大语言模型基础
+    tier: 0
+  hallucination_and_limits:
+    defines: >-
+      Hallucination and limits: LLMs can state false facts, invented citations or unsafe advice with
+      full confidence; they also lack your examination, history and test results.
+    labels:
+      en: Hallucination and Limits
+      zh: 幻觉与局限
+    tier: 0
+  biomedical_corpora:
+    defines: >-
+      Biomedical corpora: the text that medical models learn from — PubMed abstracts, PubMed Central
+      full-text papers, clinical guidelines and textbooks.
+    labels:
+      en: Biomedical Text Corpora
+      zh: 生物医学语料
+    tier: 0
+  medical_benchmarks:
+    defines: >-
+      Medical benchmarks: exam-style test sets such as MedQA and PubMedQA used to compare models;
+      they measure recall and reasoning on questions, not safety in real care.
+    labels:
+      en: Medical Benchmarks
+      zh: 医学评测基准
+    tier: 0
+  open_weights_licensing:
+    defines: >-
+      Open weights and licensing: 'open' models publish their trained weights so you can run them
+      locally, but licenses differ — some restrict commercial use, and some are research-only.
+    labels:
+      en: Open Weights and Licenses
+      zh: 开放权重与许可
+    tier: 0
+  tcm_text_corpora:
+    defines: >-
+      TCM and Chinese medical text: classical works, clinical records and modern Chinese medical
+      Q&A, the material that Chinese medical models draw on for terms like 气, 经络 and 证.
+    labels:
+      en: TCM and Chinese Medical Text
+      zh: 中医与中文医学语料
+    tier: 0
+  digital_physiology_models:
+    defines: >-
+      Digital physiology models: mechanistic simulators of the body rather than language models —
+      OpenSim for muscles and joints, the Physiome Project and CellML/SBML models for organs and cells.
+    labels:
+      en: Digital Physiology Models
+      zh: 数字生理模型
+    tier: 0
+  biological_foundation_models:
+    defines: >-
+      Biological foundation models: large models trained on biological data instead of prose — AlphaFold
+      for protein structure, Geneformer and scGPT for gene-expression data.
+    labels:
+      en: Biological Foundation Models
+      zh: 生物学基础模型
+    tier: 0
+concepts:
+  domain_adaptation:
+    defines: >-
+      Domain adaptation: starting from a general LLM and continuing pretraining or fine-tuning it on
+      medical text, so it uses clinical vocabulary and answers medical questions better.
+    labels:
+      en: Domain Adaptation
+      zh: 领域适配
+    composed_of:
+    - llm_basics
+    - biomedical_corpora
+    tier: 1
+  open_medical_llms:
+    defines: >-
+      Open medical LLMs: Meditron (EPFL, Llama-2 based), BioMistral, OpenBioLLM, PMC-LLaMA, and Google's
+      MedGemma (with a multimodal variant for medical images) — open-weight models adapted to biomedical
+      text; verify each model's current version and license before use.
+    labels:
+      en: Open Medical LLMs
+      zh: 开源医学大模型
+    composed_of:
+    - domain_adaptation
+    - open_weights_licensing
+    tier: 2
+  general_vs_specialized:
+    defines: >-
+      General versus specialized models: strong general open models (Llama, Qwen, Gemma) often match
+      medical fine-tunes on question answering, so choose by recent benchmarks, language support,
+      size and license, not by the word 'medical' in the name.
+    labels:
+      en: General vs Specialized Models
+      zh: 通用模型与专用模型
+    composed_of:
+    - open_medical_llms
+    - medical_benchmarks
+    tier: 3
+  tcm_language_models:
+    defines: >-
+      TCM language models: Chinese medical models such as HuatuoGPT and ShenNong-TCM, plus general
+      Chinese models like Qwen and DeepSeek that handle TCM terminology well because of their Chinese
+      training data; useful for study and drafting, not for prescribing.
+    labels:
+      en: TCM Language Models
+      zh: 中医语言模型
+    composed_of:
+    - domain_adaptation
+    - tcm_text_corpora
+    tier: 2
+  benchmark_vs_clinical_safety:
+    defines: >-
+      Benchmark score versus clinical safety: a high MedQA score shows exam-style skill; it does not
+      show the model asks the right questions, notices red flags or declines unsafe requests.
+    labels:
+      en: Benchmark Score vs Clinical Safety
+      zh: 评测分数与临床安全
+    composed_of:
+    - medical_benchmarks
+    - hallucination_and_limits
+    tier: 2
+  simulation_vs_language_models:
+    defines: >-
+      Simulators versus language models: mechanistic body models compute from physical or biological
+      equations and can be tested against measurements; language models summarize what has been
+      written. They answer different kinds of question and are best used together.
+    labels:
+      en: Simulators vs Language Models
+      zh: 仿真模型与语言模型
+    composed_of:
+    - digital_physiology_models
+    - biological_foundation_models
+    - llm_basics
+    tier: 2
+  retrieval_grounding:
+    defines: >-
+      Retrieval and grounding (RAG): have the model answer from retrieved sources — guidelines, papers,
+      your own notes — and show citations you can check, which reduces but does not remove
+      hallucination.
+    labels:
+      en: Retrieval and Grounding (RAG)
+      zh: 检索增强与有据可依
+    composed_of:
+    - hallucination_and_limits
+    - biomedical_corpora
+    tier: 2
+  safe_personal_use:
+    defines: >-
+      Safe personal use: treat a health model as a tutor and drafting aid — ask it to explain, compare
+      and suggest questions for your clinician; check claims against primary sources; never use it to
+      diagnose, adjust prescribed medication, or delay care for warning symptoms.
+    labels:
+      en: Safe Personal Use of Health AI
+      zh: 个人安全使用健康 AI
+    composed_of:
+    - benchmark_vs_clinical_safety
+    - retrieval_grounding
+    tier: 3
+applications:
+  health_ai_learning_workflow:
+    defines: >-
+      A health-AI learning workflow: pick a model with a clear license (open general model or MedGemma;
+      a Chinese model for TCM terms), run it locally if privacy matters, ground answers in cited
+      sources, cross-check with a simulator or textbook where one exists, record what you learned,
+      and keep clinical decisions with qualified professionals.
+    labels:
+      en: The Health-AI Learning Workflow
+      zh: 健康 AI 学习工作流
+    needs:
+    - general_vs_specialized
+    - tcm_language_models
+    - simulation_vs_language_models
+    - retrieval_grounding
+    - safe_personal_use
+    - open_medical_llms
+    tier: 4
