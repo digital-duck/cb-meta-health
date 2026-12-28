@@ -227,3 +227,4 @@ public/domains/catalog.json.lock
 
 # i18n_svc.py / translate lock files
 locales/*.lock
+spl/cookbook/74_concept_book/logs-spl/
